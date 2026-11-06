@@ -1,0 +1,10 @@
+/-! # Arrival and departure labels for timed words -/
+
+namespace Common.Labels
+
+inductive QueueLabel where
+  | arrival
+  | departure
+  deriving DecidableEq
+
+end Common.Labels
