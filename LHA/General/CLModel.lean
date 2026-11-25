@@ -1,17 +1,20 @@
-import LHA.General.BooleanInvariants
+module
+
+public import LHA.General.BooleanInvariants
 
 /-!
 # Cassez--Larsen syntax with unrestricted linear invariants
 
-The numerical constants follow Sections 2.1--2.3 of Cassez and Larsen:
-integer expression coefficients, natural-number comparison constants,
-integer affine assignments, integer endpoints of rate intervals, and a
-zero initial valuation. The finite Boolean invariant grammar is unrestricted.
+Expressions have integer coefficients, comparisons have natural-number
+constants, assignments are integer affine maps, and rate intervals have
+integer endpoints. Guards and invariants are arbitrary finite Boolean
+combinations of comparisons, so they need not be convex.
 
-The semantics uses the continuous-segment and observation
-definitions through a translation preserving the numerical data. No
-convexity assumption is imposed by this model.
+`CLAutomaton.toReal` casts the integer data of a `CLAutomaton` to real
+numbers, and the automaton is interpreted as the resulting `LinearHybridAutomaton`.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 
@@ -42,6 +45,15 @@ inductive CLConstraint (Var : Type) where
   | and (p q : CLConstraint Var)
   | or (p q : CLConstraint Var)
 
+def CLConstraint.toReal : CLConstraint Var → LinearConstraint Var
+  | .truth => .truth
+  | .lt e c => .lt e.toReal (c : ℝ)
+  | .eq e c => .eq e.toReal (c : ℝ)
+  | .gt e c => .gt e.toReal (c : ℝ)
+  | .not p => .not p.toReal
+  | .and p q => .and p.toReal q.toReal
+  | .or p q => .or p.toReal q.toReal
+
 def CLConstraint.eval [Fintype Var] (v : LHValuation Var) :
     CLConstraint Var → Prop
   | .truth => True
@@ -51,15 +63,6 @@ def CLConstraint.eval [Fintype Var] (v : LHValuation Var) :
   | .not p => ¬ p.eval v
   | .and p q => p.eval v ∧ q.eval v
   | .or p q => p.eval v ∨ q.eval v
-
-def CLConstraint.toReal : CLConstraint Var → LinearConstraint Var
-  | .truth => .truth
-  | .lt e c => .lt e.toReal (c : ℝ)
-  | .eq e c => .eq e.toReal (c : ℝ)
-  | .gt e c => .gt e.toReal (c : ℝ)
-  | .not p => .not p.toReal
-  | .and p q => .and p.toReal q.toReal
-  | .or p q => .or p.toReal q.toReal
 
 @[simp] theorem CLConstraint.eval_toReal [Fintype Var]
     (p : CLConstraint Var) (v : LHValuation Var) :
@@ -111,7 +114,7 @@ def CLAutomaton.toReal [Fintype Loc] [Fintype Var]
   invariant := fun q => (A.invariant q).toReal
   lowerRate := fun q x => (A.lowerRate q x : ℝ)
   upperRate := fun q x => (A.upperRate q x : ℝ)
-  rateBounds := by intro q x; exact_mod_cast A.rateBounds q x
+  rateBounds := fun q x => Int.cast_mono (A.rateBounds q x)
   edge := fun e =>
     { source := (A.edge e).source
       guard := (A.edge e).guard.toReal

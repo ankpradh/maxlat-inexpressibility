@@ -1,21 +1,26 @@
-import LHA.General.ReindexCLRuns
+module
+
+public import LHA.General.ReindexCLRuns
 
 /-!
 # Maximum-latency separation with unrestricted linear invariants
 
-Continuous and discrete transitions have the full CL semantics. Invariants
-and guards may be arbitrary finite Boolean combinations of linear tests.
-The theorem covers real coefficients, hence also the integer-coefficient
-Cassez--Larsen syntax. Observable and unobservable locations, silent edges,
-and nondeterministic rate intervals are permitted.
+No linear hybrid automaton accepts exactly the maximum-latency words among the
+finite timed words in which every arrival precedes every departure, where
+acceptance is `CLAcceptsObserved`. Invariants and guards may be arbitrary
+finite Boolean combinations of linear tests, and locations may be observable
+or unobservable, with silent edges and nondeterministic rate intervals. The
+last theorem applies this to a `CLAutomaton` through `CLAutomaton.toReal`.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 open LHA.Core LHA.Words Common.Queue
 open Common.Labels
 noncomputable section
 
-local instance : Fintype QueueLabel :=
+local instance instFintypeQueueLabel : Fintype QueueLabel :=
   ⟨{.arrival, .departure}, by intro a; cases a <;> simp⟩
 
 def DefinesCLStrictScheduleMaxLat [Fintype Var]

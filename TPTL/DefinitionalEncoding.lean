@@ -1,4 +1,6 @@
-import TPTL.Semantics
+module
+
+public import TPTL.Semantics
 
 /-!
 # Propositions defined within continuous-time TPTL
@@ -7,6 +9,8 @@ Definitions are TPTL formulas evaluated with initial clock values zero.
 Closed definitions admit direct substitution. General definitions use separate
 clock names, so enclosing freeze binders cannot change their initial values.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTL
 

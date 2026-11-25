@@ -1,17 +1,20 @@
-import TPTL.NonStrict
-import Mathlib.Order.Interval.Set.OrdConnected
+module
+
+public import TPTL.NonStrict
+public import Mathlib.Order.Interval.Set.OrdConnected
 
 /-!
 # Interval-based continuous TPTL
 
 A timed state sequence consists of nonempty convex intervals covering all
 nonnegative real times, in their temporal order. Singleton intervals are
-allowed. Consecutive intervals are adjacent, as proved below. These are the
-timed state sequences of Bouyer--Chevalier--Markey, Section 2.2.
+allowed. Consecutive intervals are adjacent, as proved below.
 
 Satisfaction is defined independently on the sequence. The correspondence
 with signal satisfaction holds at every time and every clock valuation.
 -/
+
+@[expose] public section
 
 namespace Temporal
 
@@ -98,8 +101,8 @@ variable [DecidableEq Clock]
 def Sat (κ : TimedStateSequence AP) (t : Time) (η : TPTL.Valuation Clock) :
     TPTL AP Clock → Prop
   | .atom p => ∃ n, t ∈ κ.interval n ∧ p ∈ κ.label n
-  | .and φ ψ => κ.Sat t η φ ∧ κ.Sat t η ψ
   | .neg φ => ¬ κ.Sat t η φ
+  | .and φ ψ => κ.Sat t η φ ∧ κ.Sat t η ψ
   | .until φ ψ => ∃ u : Time, t < u ∧ κ.Sat u η ψ ∧
       ∀ z : Time, t < z → z < u → κ.Sat z η φ
   | .clock x op c => op.Holds ((t : ℝ) - η x) c
@@ -125,8 +128,8 @@ theorem holds_iff_signal (κ : TimedStateSequence AP) (φ : TPTL AP Clock) :
 def NonStrictSat (κ : TimedStateSequence AP) (t : Time)
     (η : TPTL.Valuation Clock) : TPTL AP Clock → Prop
   | .atom p => ∃ n, t ∈ κ.interval n ∧ p ∈ κ.label n
-  | .and φ ψ => κ.NonStrictSat t η φ ∧ κ.NonStrictSat t η ψ
   | .neg φ => ¬ κ.NonStrictSat t η φ
+  | .and φ ψ => κ.NonStrictSat t η φ ∧ κ.NonStrictSat t η ψ
   | .until φ ψ => ∃ u : Time, t ≤ u ∧ κ.NonStrictSat u η ψ ∧
       ∀ z : Time, t ≤ z → z < u → κ.NonStrictSat z η φ
   | .clock x op c => op.Holds ((t : ℝ) - η x) c

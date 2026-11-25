@@ -1,6 +1,8 @@
-import TPTL.MaxLatencyCountermodels
-import TPTL.DefinitionalEncoding
-import TPTL.NonStrict
+module
+
+public import TPTL.MaxLatencyCountermodels
+public import TPTL.DefinitionalEncoding
+public import TPTL.NonStrict
 
 /-!
 # Separation on valid, locally finite queues
@@ -9,6 +11,8 @@ Arrival and departure sequences enumerate actual events in chronological
 order. Every arrival has a departure, no departure precedes its arrival,
 and all event times are distinct. No bound on queue occupancy is imposed.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLQueues
 

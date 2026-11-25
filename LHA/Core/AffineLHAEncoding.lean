@@ -1,16 +1,20 @@
-import LHA.Core.AffineFormulaCells
-import LHA.Core.LHAMaxLatencyRecognizer
-import Mathlib.Data.List.OfFn
+module
+
+public import LHA.Core.AffineFormulaCells
+public import LHA.Core.LHAMaxLatencyRecognizer
+public import Mathlib.Data.List.OfFn
 
 /-!
 # Affine encoding of invariant-free linear-hybrid runs
 
-Cassez and Larsen remove location invariants before their expressiveness
-translation.  For a fixed finite edge sequence, durations and per-segment
-increments are therefore sufficient witnesses.  Rate bounds, guards,
-assignments, and visible timestamp equations are all affine comparisons in
-those witnesses.
+`InvariantFree` states that every location invariant of a linear hybrid
+automaton is `truth`. For such an automaton and a fixed finite edge sequence,
+durations and per-segment increments are sufficient witnesses for a run.
+Rate bounds, guards, assignments, and visible timestamp equations are all
+affine comparisons in those witnesses.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 
@@ -548,7 +552,7 @@ theorem slopeFromIncrement_admissible [Fintype Var]
     exact_mod_cast A.rateBounds q x
   · have hdpos : 0 < d := lt_of_le_of_ne hd (Ne.symm hzero)
     rcases hbounds x with ⟨hlow, hupp⟩
-    simp only [slopeFromIncrement, hzero, if_false]
+    simp only [slopeFromIncrement, hzero, ite_false]
     constructor
     · exact (le_div_iff₀ hdpos).2 hlow
     · exact (div_le_iff₀ hdpos).2 hupp
@@ -564,7 +568,7 @@ theorem slopeFromIncrement_mul_duration [Fintype Var]
   · have hinc := congrFun (increment_eq_zero_of_zero_duration A q (by
       simpa [hzero] using hbounds)) x
     simp [hzero, hinc]
-  · simp only [slopeFromIncrement, hzero, if_false]
+  · simp only [slopeFromIncrement, hzero, ite_false]
     exact div_mul_cancel₀ (inc x) hzero
 
 def evalAffineTarget {n : ℕ} (target : AffineTimedTarget n Label)
@@ -718,10 +722,10 @@ theorem pairedEndpointAffineForm_eval {m : ℕ}
     (i : Fin (Fintype.card (PairIndex m) + 1)) (p : Fin m → ℝ) :
     (pairedEndpointAffineForm i).eval p = pairedScheduleWithEndpoint p i := by
   by_cases h : i.val < Fintype.card (PairIndex m)
-  · rw [pairedEndpointAffineForm, dif_pos h,
-      pairedScheduleWithEndpoint, dif_pos h, pairedScheduleAffineForm_eval]
-  · rw [pairedEndpointAffineForm, dif_neg h,
-      pairedScheduleWithEndpoint, dif_neg h, RealAffineForm.eval_const]
+  · rw [pairedEndpointAffineForm, dite_eq_left h,
+      pairedScheduleWithEndpoint, dite_eq_left h, pairedScheduleAffineForm_eval]
+  · rw [pairedEndpointAffineForm, dite_eq_right h,
+      pairedScheduleWithEndpoint, dite_eq_right h, RealAffineForm.eval_const]
 
 def RealAffineForm.compMap {n m : ℕ} (f : RealAffineForm m)
     (g : RealAffineMap n m) : RealAffineForm n :=

@@ -1,4 +1,6 @@
-import STL.Countermodels
+module
+
+public import STL.Countermodels
 
 /-!
 # Separation on complete cumulative-count signals
@@ -13,6 +15,8 @@ cumulative counts. Thus the countermodels exclude a formula on the whole
 class, independently of whether other models have finitely or infinitely
 many events.
 -/
+
+@[expose] public section
 
 namespace STL
 
@@ -42,7 +46,7 @@ theorem count_before_zero (w : Word) :
       have hhead : ¬ (q.2 = e ∧ q.1 ≤ t) := by
         rintro ⟨he, htime⟩
         linarith
-      rw [count_cons, if_neg hhead, zero_add]
+      rw [count_cons, ite_eq_right hhead, zero_add]
       exact ih (fun q' hq' => h q' (List.mem_cons_of_mem q hq')) e t ht
 
 def CountTrace.ofWord (w : Word) (hw : Valid w) : CountTrace where

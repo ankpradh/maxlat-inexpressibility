@@ -1,4 +1,6 @@
-import LHA.General.CLRuns
+module
+
+public import LHA.General.CLRuns
 
 /-!
 # Concrete entry and exit steps of the invariant-free construction
@@ -8,6 +10,8 @@ measures its duration. This file checks the actual affine assignments and
 guards of the transformed automaton, rather than assuming their intended
 meaning.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

@@ -1,4 +1,6 @@
-import LHA.General.LanguageEquivalence
+module
+
+public import LHA.General.LanguageEquivalence
 
 /-!
 # Full runs and grouped runs for invariant-free automata
@@ -8,6 +10,8 @@ a box. A final continuous transition can be dropped for location-based
 acceptance. Thus grouping a delay with its following discrete transition
 does not change the observed language of an invariant-free automaton.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

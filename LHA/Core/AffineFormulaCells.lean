@@ -1,4 +1,6 @@
-import LHA.Core.CountableCellObstruction
+module
+
+public import LHA.Core.CountableCellObstruction
 
 /-!
 # Cells of finite affine comparison systems
@@ -8,6 +10,8 @@ to whether each expression is negative, zero, or positive.  On every nonempty
 part, the zero expressions determine a tangent subspace and the remaining
 strict comparisons determine an open subset of that subspace.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 
@@ -246,7 +250,7 @@ theorem difference_mem_signTangent {n a : ℕ}
   rw [signTangent, Submodule.mem_iInf]
   intro i
   by_cases hi : σ.1 i = .zero
-  · simp only [hi, if_pos, LinearMap.mem_ker]
+  · simp only [hi, ite_eq_left, LinearMap.mem_ker]
     have hxzero := hx i
     have hbzero := signPatternBase_sign σ i
     simp only [hi, HasAffineSign, RealAffineForm.eval] at hxzero hbzero

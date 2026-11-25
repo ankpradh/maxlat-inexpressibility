@@ -1,6 +1,10 @@
-import LHA.Words.TimedFoolingFamily
+module
+
+public import LHA.Words.TimedFoolingFamily
 
 /-! # Arrival prefixes and their nondeterministic continuation relation -/
+
+@[expose] public section
 
 namespace LHA.Words
 

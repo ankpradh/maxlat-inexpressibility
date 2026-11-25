@@ -1,9 +1,13 @@
-import TPTL.TimedLift
-import TPTL.Latency
+module
+
+public import TPTL.TimedLift
+public import TPTL.Latency
 
 /-!
 # Maximum latency is not definable in continuous-time TPTL
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLMaxLatency
 
@@ -247,25 +251,25 @@ theorem sat_normalizeConstants [DecidableEq Clock]
           exact_mod_cast (lt_of_not_ge hc)
         cases op with
         | le =>
-            simp only [normalizeConstants, hc, if_false, TPTL.Sat,
+            simp only [normalizeConstants, hc, ite_false, TPTL.Sat,
               ClockCmp.Holds]
             constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
         | lt =>
-            simp only [normalizeConstants, hc, if_false, TPTL.Sat,
+            simp only [normalizeConstants, hc, ite_false, TPTL.Sat,
               ClockCmp.Holds]
             constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
         | eq =>
-            simp only [normalizeConstants, hc, if_false, TPTL.Sat,
+            simp only [normalizeConstants, hc, ite_false, TPTL.Sat,
               ClockCmp.Holds]
             constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
         | gt =>
-            simp only [normalizeConstants, hc, if_false, TPTL.Sat,
+            simp only [normalizeConstants, hc, ite_false, TPTL.Sat,
               ClockCmp.Holds]
             constructor
             · intro _; linarith
             · intro _; simpa using helapsed
         | ge =>
-            simp only [normalizeConstants, hc, if_false, TPTL.Sat,
+            simp only [normalizeConstants, hc, ite_false, TPTL.Sat,
               ClockCmp.Holds]
             constructor
             · intro _; linarith

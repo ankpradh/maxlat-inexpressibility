@@ -1,7 +1,9 @@
-import LHA.Core.StrictFoolingRelation
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Bool.Basic
+module
+
+public import LHA.Core.StrictFoolingRelation
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Bool.Basic
 
 /-!
 # A high-dimensional antichain of strict arrival schedules
@@ -11,6 +13,8 @@ large fixed gaps between consecutive ranks preserve strict ordering.  Hence
 two distinct parameter vectors give crossing schedules, while the parameter
 space retains one independent real coordinate per pair.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 
@@ -119,10 +123,10 @@ theorem pairedScheduleWithEndpoint_strict {m : ℕ} {p : Fin m → ℝ}
   by_cases hi : i.val < Fintype.card (PairIndex m)
   · by_cases hj : j.val < Fintype.card (PairIndex m)
     · unfold pairedScheduleWithEndpoint
-      rw [dif_pos hi, dif_pos hj]
+      rw [dite_eq_left hi, dite_eq_left hj]
       exact pairedSchedule_strict hp hij
     · unfold pairedScheduleWithEndpoint
-      rw [dif_pos hi, dif_neg hj]
+      rw [dite_eq_left hi, dite_eq_right hj]
       exact pairedSchedule_before_end hp ⟨i.val, hi⟩
   · have hilast : i.val = Fintype.card (PairIndex m) := by omega
     have hjbound : j.val ≤ Fintype.card (PairIndex m) := Nat.le_of_lt_succ j.isLt
@@ -133,9 +137,9 @@ theorem pairedScheduleWithEndpoint_positive {m : ℕ} {p : Fin m → ℝ}
     ∀ i, 0 < pairedScheduleWithEndpoint p i := by
   intro i
   by_cases hi : i.val < Fintype.card (PairIndex m)
-  · rw [pairedScheduleWithEndpoint, dif_pos hi]
+  · rw [pairedScheduleWithEndpoint, dite_eq_left hi]
     exact pairedSchedule_positive hp ⟨i.val, hi⟩
-  · rw [pairedScheduleWithEndpoint, dif_neg hi]
+  · rw [pairedScheduleWithEndpoint, dite_eq_right hi]
     dsimp [pairedEndTime]
     positivity
 
@@ -144,9 +148,9 @@ theorem pairedScheduleWithEndpoint_le_end {m : ℕ} {p : Fin m → ℝ}
     ∀ i, pairedScheduleWithEndpoint p i ≤ pairedEndTime m := by
   intro i
   by_cases hi : i.val < Fintype.card (PairIndex m)
-  · rw [pairedScheduleWithEndpoint, dif_pos hi]
+  · rw [pairedScheduleWithEndpoint, dite_eq_left hi]
     exact (pairedSchedule_before_end hp ⟨i.val, hi⟩).le
-  · rw [pairedScheduleWithEndpoint, dif_neg hi]
+  · rw [pairedScheduleWithEndpoint, dite_eq_right hi]
 
 @[simp]
 theorem pairedScheduleWithEndpoint_castSucc {m : ℕ} (p : Fin m → ℝ)
@@ -154,7 +158,7 @@ theorem pairedScheduleWithEndpoint_castSucc {m : ℕ} (p : Fin m → ℝ)
     pairedScheduleWithEndpoint p (Fin.castSucc i) = pairedSchedule p i := by
   unfold pairedScheduleWithEndpoint
   have hi : (Fin.castSucc i).val < Fintype.card (PairIndex m) := i.isLt
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   apply congrArg (pairedSchedule p)
   exact Fin.ext rfl
 

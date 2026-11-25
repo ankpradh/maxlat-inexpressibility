@@ -1,4 +1,6 @@
-import LHA.General.NormalizationModel
+module
+
+public import LHA.General.NormalizationModel
 
 /-!
 # Exact meaning of the transformed automaton's guards
@@ -7,6 +9,8 @@ The stored starting values, ending values, and duration clock suffice to
 validate a whole continuous piece. The proofs below allow every invariant
 in the original Boolean grammar, without a convexity hypothesis.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

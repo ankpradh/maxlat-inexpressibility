@@ -1,8 +1,12 @@
-import TPTL.PeriodicTraces
+module
+
+public import TPTL.PeriodicTraces
 
 /-!
 # Arrival and departure times in the periodic countermodels
 -/
+
+@[expose] public section
 
 namespace Temporal.TwoBlockTime
 

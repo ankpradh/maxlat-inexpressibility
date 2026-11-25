@@ -1,5 +1,7 @@
-import STL.Continuous
-import STL.UnitCountermodels
+module
+
+public import STL.Continuous
+public import STL.UnitCountermodels
 
 /-!
 # Maximum-latency countermodels for continuous-time STL
@@ -10,6 +12,8 @@ Repeated timestamps represent distinct simultaneous event occurrences.
 The resulting numerical signals are defined on the whole time domain,
 including their constant tails.
 -/
+
+@[expose] public section
 
 namespace STL
 

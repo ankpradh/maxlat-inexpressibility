@@ -1,4 +1,6 @@
-import LHA.Words.ContinuationLowerBound
+module
+
+public import LHA.Words.ContinuationLowerBound
 
 /-!
 # The strict maxlat fooling relation
@@ -8,6 +10,8 @@ deadline suffix is accepted.  On a coordinatewise antichain of prefixes these
 sets are nonempty and pairwise disjoint.  This is the automata-theoretic part
 of the dimension argument for linear hybrid automata.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

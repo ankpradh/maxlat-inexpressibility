@@ -1,10 +1,14 @@
-import LHA.General.RecoverSteps
+module
+
+public import LHA.General.RecoverSteps
 
 /-!
 The source semantics permits separate continuous and discrete transitions.
 The target semantics groups a delay with its following edge. Both directions
 below preserve the complete observed word, including absolute timestamps.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 open LHA.Core

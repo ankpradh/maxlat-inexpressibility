@@ -22,7 +22,7 @@ Use [THEOREMS.md](THEOREMS.md) to identify the Lean declarations corresponding t
 
 ## Checking the proofs
 
-The required Lean version is **4.33.0**.
+The required Lean version is **4.35.0**.
 
 From this directory, run:
 
@@ -33,6 +33,10 @@ lake build
 Lake resolves mathlib's dependencies and builds every proof module in dependency order. The mathlib revision is pinned in `lakefile.toml` with the [Main.lean](Main.lean) importing the principal results and printing their axiom dependencies.
 
 The proofs use Lean's standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+### Challenge and solution
+
+[Challenge.lean](Challenge.lean) file states the main results using only Mathlib, restating each definition they need under the original names, and [Solution.lean](Solution.lean) proves them from the formalization. You can run `lake comparator` to check that the two agree.
 
 ## Source files
 

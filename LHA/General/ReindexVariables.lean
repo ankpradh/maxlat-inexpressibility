@@ -1,5 +1,9 @@
-import LHA.General.LanguageEquivalence
-import LHA.Core.LHATimeScaling
+module
+
+public import LHA.General.LanguageEquivalence
+public import LHA.Core.LHATimeScaling
+
+@[expose] public section
 
 namespace LHA.General
 open LHA.Core

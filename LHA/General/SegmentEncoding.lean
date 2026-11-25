@@ -1,4 +1,6 @@
-import LHA.Core.PolyhedralInvariants
+module
+
+public import LHA.Core.PolyhedralInvariants
 
 /-!
 # Continuous segments with arbitrary linear invariants
@@ -10,6 +12,8 @@ changes, while checking the invariant throughout the segment.
 
 The maximum-latency separation for this larger class is not asserted here.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

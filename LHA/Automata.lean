@@ -1,4 +1,6 @@
-import Common.Queue
+module
+
+public import Common.Queue
 
 /-!
 # Timed and stopwatch automata
@@ -9,6 +11,8 @@ to the usual nondecreasing absolute-timestamp presentation.
 
 Timed clocks have rate one, and stopwatches have location-dependent rate zero or one.
 -/
+
+@[expose] public section
 
 namespace LHA.Automata
 

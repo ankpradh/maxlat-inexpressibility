@@ -1,7 +1,9 @@
-import TPTL.PhaseEF
-import TPTL.FullEF
-import TPTL.RationalGrid
-import TPTL.PeriodicTraces
+module
+
+public import TPTL.PhaseEF
+public import TPTL.FullEF
+public import TPTL.RationalGrid
+public import TPTL.PeriodicTraces
 
 /-!
 # Lifting the phase EF game to continuous time
@@ -10,6 +12,8 @@ The two timed structures use the same period number at matched points.  All
 metric constants lie on the chosen period grid.  Their comparisons therefore
 depend only on the period difference and on the order of the two phases.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLTimedLift
 

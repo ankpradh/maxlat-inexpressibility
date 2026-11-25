@@ -1,4 +1,6 @@
-import LHA.General.NormalizationSteps
+module
+
+public import LHA.General.NormalizationSteps
 
 /-!
 # Forward simulation of an unrestricted continuous transition
@@ -7,6 +9,8 @@ The finite guarded subdivision is executed by the concrete invariant-free
 automaton. Every subsegment preserves its original rate, and the sum of
 observed durations is unchanged.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

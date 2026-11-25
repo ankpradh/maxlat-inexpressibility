@@ -1,4 +1,6 @@
-import LHA.Core.CassezLarsenStopwatchAutomata
+module
+
+public import LHA.Core.CassezLarsenStopwatchAutomata
 
 /-!
 # Strict and weak timestamp domains
@@ -8,6 +10,8 @@ strictly timed subset. The final theorems apply this implication to every
 property whose restriction to the strict schedule family is maximum
 latency.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

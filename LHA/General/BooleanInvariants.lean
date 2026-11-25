@@ -1,13 +1,16 @@
-import LHA.General.SegmentEncoding
+module
+
+public import LHA.General.SegmentEncoding
 
 /-!
 # Finite convex decomposition of unrestricted linear invariants
 
-Every invariant in the Cassez--Larsen grammar is a finite union of sets
-defined by conjunctions of linear comparisons. Negations and strict
-comparisons are included. This is a formula equivalence, not yet a
-language-preserving transformation of an automaton.
+Every `LinearConstraint`, including one with negations, is equivalent to a
+finite disjunction of `PolyhedralConstraint`s. This is an equivalence of
+formulas and does not by itself transform an automaton.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

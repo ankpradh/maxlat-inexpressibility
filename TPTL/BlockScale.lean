@@ -1,10 +1,14 @@
-import TPTL.OpenUnit
-import TPTL.DenseBlock
-import Mathlib.Data.Real.Archimedean
+module
+
+public import TPTL.OpenUnit
+public import TPTL.DenseBlock
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Real coordinates for a densely completed finite event block
 -/
+
+@[expose] public section
 
 namespace Temporal.DenseBlock
 
@@ -166,7 +170,7 @@ theorem coord_surjective_Ioo :
     field_simp
     ring
 
-private instance : Nonempty (Point len) :=
+instance : Nonempty (Point len) :=
   ⟨.gap ⟨0, Nat.succ_pos len⟩ 0⟩
 
 def equivOpenUnit : Point len ≃ Set.Ioo (0 : ℝ) 1 where

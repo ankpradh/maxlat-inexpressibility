@@ -1,5 +1,7 @@
-import LHA.General.OpenSegmentGuards
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import LHA.General.OpenSegmentGuards
+public import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Finite cuts of a segment with an unrestricted linear invariant
@@ -9,6 +11,8 @@ trajectory. Between the finitely many zeros, its truth value is constant.
 The same holds for every Boolean combination of the tests. On each such
 open interval, one convex disjunct of the invariant holds throughout.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

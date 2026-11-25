@@ -1,6 +1,8 @@
-import Common.Queue
-import Common.FiniteColouring
-import Mathlib.Data.List.Dedup
+module
+
+public import Common.Queue
+public import Common.FiniteColouring
+public import Mathlib.Data.List.Dedup
 
 /-!
 # Continuous-time STL over cumulative arrival and departure counts
@@ -13,6 +15,8 @@ The three until conventions below cover strict until, the usual half-open
 non-strict until, and the convention that also tests the left operand at the
 witness time. No signal-value freezing or robustness-valued terms are added.
 -/
+
+@[expose] public section
 
 namespace STL
 

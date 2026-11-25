@@ -1,4 +1,6 @@
-import LHA.Core.LHAInvariantRemoval
+module
+
+public import LHA.Core.LHAInvariantRemoval
 
 /-!
 # Polyhedral invariants
@@ -7,6 +9,8 @@ Conjunctions of linear equalities and strict or non-strict half-spaces are
 convex along every constant-slope segment.  These are the standard location
 invariants of linear hybrid and stopwatch automata.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

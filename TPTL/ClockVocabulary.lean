@@ -1,6 +1,10 @@
-import TPTL.Semantics
+module
+
+public import TPTL.Semantics
 
 /-! # Clock comparisons occurring in a TPTL formula -/
+
+@[expose] public section
 
 namespace Temporal.ClockVocabulary
 

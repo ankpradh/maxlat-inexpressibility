@@ -1,19 +1,20 @@
-import LHA.Automata
-import Mathlib.Data.Finset.Fin
-import Mathlib.Data.Finset.Sum
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import LHA.Automata
+public import Mathlib.Data.Finset.Fin
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Linear hybrid automata with unobservable time
 
-This is a conservative real-coefficient extension of the linear hybrid
-automata used by Cassez and Larsen.  Their integer-coefficient constraints,
-assignments, and derivative bounds form a subclass.  Proving the separation
-for the real-coefficient model therefore also proves it for the original
-model.  Locations and edges may be unobservable, and time spent in an
+The constraints, assignments, and rate bounds of a `LinearHybridAutomaton`
+have real coefficients. Locations and edges may be unobservable, and time spent in an
 unobservable location is omitted from the timed word.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

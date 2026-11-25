@@ -1,5 +1,7 @@
-import LHA.General.InvariantCuts
-import Mathlib.Data.Finset.Sort
+module
+
+public import LHA.General.InvariantCuts
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Finite subdivision into exactly guarded open pieces
@@ -9,6 +11,8 @@ admits a finite subdivision. The original invariant holds at every boundary,
 and each open subsegment satisfies one convex disjunct. Its validity is
 checked by the affine endpoint guard proved in OpenSegmentGuards.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

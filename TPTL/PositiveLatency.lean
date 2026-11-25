@@ -1,4 +1,6 @@
-import TPTL.ValidQueues
+module
+
+public import TPTL.ValidQueues
 
 /-!
 # Maximum-latency separation for every positive real bound
@@ -6,6 +8,8 @@ import TPTL.ValidQueues
 Refining the common period preserves rational clock comparisons.
 The order-game strategy and the freeze semantics remain unchanged.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLMaxLatency
 

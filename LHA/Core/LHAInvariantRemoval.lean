@@ -1,4 +1,6 @@
-import LHA.Core.LHATimeScaling
+module
+
+public import LHA.Core.LHATimeScaling
 
 /-!
 # Removing convex location invariants
@@ -9,6 +11,8 @@ the flow and, after substitution through the affine assignment, at the target
 valuation.  Convexity then recovers invariant satisfaction at every
 intermediate point.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

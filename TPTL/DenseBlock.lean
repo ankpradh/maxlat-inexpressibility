@@ -1,7 +1,9 @@
-import TPTL.Semantics
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import TPTL.Semantics
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Dense completion of a finite event block
@@ -10,6 +12,8 @@ The event positions of a block are separated by open, densely ordered gaps.
 This is the order component needed when the continuous MTL game is allowed to
 choose times that carry no event.
 -/
+
+@[expose] public section
 
 namespace Temporal.DenseBlock
 

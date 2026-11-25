@@ -1,4 +1,6 @@
-import LHA.Core.AffineLHAEncoding
+module
+
+public import LHA.Core.AffineLHAEncoding
 
 /-!
 # Extracting affine witnesses from observed LHA runs
@@ -7,6 +9,8 @@ An observed run retains the actual finite segment list.  Its durations and
 variable increments supply the witness coordinates used by the affine-cell
 argument.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

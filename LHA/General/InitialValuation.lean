@@ -1,4 +1,6 @@
-import LHA.General.Separation
+module
+
+public import LHA.General.Separation
 
 /-!
 # Arbitrary fixed initial valuations
@@ -6,6 +8,8 @@ import LHA.General.Separation
 The substitution nu = z + v0 turns a fixed initial valuation into zero.
 It preserves guards, invariants, rates, observed timestamps, and acceptance.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

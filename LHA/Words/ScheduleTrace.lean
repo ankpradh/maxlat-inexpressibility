@@ -1,8 +1,10 @@
-import LHA.Words.TimedFoolingFamily
-import LHA.Core.ShiftedCharacterization
-import Mathlib.Data.Finset.Fin
-import Mathlib.Data.Finset.Filter
-import Mathlib.Data.Fintype.Fin
+module
+
+public import LHA.Words.TimedFoolingFamily
+public import LHA.Core.ShiftedCharacterization
+public import Mathlib.Data.Finset.Fin
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Data.Fintype.Fin
 
 /-!
 # Arrival and departure schedules as cumulative counts
@@ -10,6 +12,8 @@ import Mathlib.Data.Fintype.Fin
 This file connects the strict schedule formulation to the cumulative-count
 semantics of `MaxLat`.
 -/
+
+@[expose] public section
 
 namespace LHA.Words
 

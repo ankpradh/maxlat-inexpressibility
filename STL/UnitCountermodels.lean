@@ -1,4 +1,6 @@
-import Common.Queue
+module
+
+public import Common.Queue
 
 /-!
 # Unit-bound countermodels and their cumulative counts
@@ -6,6 +8,8 @@ import Common.Queue
 These step functions are used to calculate the counts of the timestamped
 countermodels at an arbitrary positive latency bound.
 -/
+
+@[expose] public section
 
 namespace STL.UnitCountermodels
 

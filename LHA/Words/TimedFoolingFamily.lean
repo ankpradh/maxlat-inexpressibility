@@ -1,5 +1,7 @@
-import Common.Queue
-import Common.Labels
+module
+
+public import Common.Queue
+public import Common.Labels
 
 /-!
 # A strict-time fooling family for maximum latency
@@ -10,6 +12,8 @@ after that common endpoint when all arrivals lie in a window shorter than the
 latency bound.  Distinct arrival schedules are separated by one such common
 departure suffix.
 -/
+
+@[expose] public section
 
 namespace LHA.Words
 

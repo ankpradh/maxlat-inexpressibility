@@ -1,6 +1,8 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Cumulative queue counts
@@ -8,6 +10,8 @@ import Mathlib.Tactic.NormNum
 Arrival and departure counts include events at the queried timestamp.
 Maximum latency requires every counted arrival to have a departure by its deadline.
 -/
+
+@[expose] public section
 
 namespace Common.Queue
 

@@ -1,4 +1,8 @@
-import LHA.General.ReindexVariables
+module
+
+public import LHA.General.ReindexVariables
+
+@[expose] public section
 
 namespace LHA.General
 open LHA.Core

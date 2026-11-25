@@ -1,10 +1,14 @@
-import TPTL.Semantics
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
+module
+
+public import TPTL.Semantics
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
 
 /-! # A common positive grid for finitely many rational constants -/
+
+@[expose] public section
 
 namespace Temporal.RationalGrid
 

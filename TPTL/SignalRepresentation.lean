@@ -1,8 +1,10 @@
-import TPTL.IntervalSemantics
-import Mathlib.Order.SuccPred.LinearLocallyFinite
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import TPTL.IntervalSemantics
+public import Mathlib.Order.SuccPred.LinearLocallyFinite
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Finitely variable signals admit timed state sequences
@@ -16,6 +18,8 @@ Adding the nonnegative integers to the change times makes an unbounded
 sequence of cuts without changing the signal. Every cut is represented by
 a singleton interval, followed by the open interval up to the next cut.
 -/
+
+@[expose] public section
 
 namespace Temporal
 

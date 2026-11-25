@@ -1,16 +1,20 @@
-import TPTL.QueueCounts
-import TPTL.MTL
-import STL.CountSignals
-import LHA.General.FullRunEquivalence
-import LHA.General.TimeScaling
-import LHA.General.InitialValuation
-import LHA.General.Stopwatch
-import LHA.Core.TimedWordDomains
+module
+
+public import TPTL.QueueCounts
+public import TPTL.MTL
+public import STL.CountSignals
+public import LHA.General.FullRunEquivalence
+public import LHA.General.TimeScaling
+public import LHA.General.InitialValuation
+public import LHA.General.Stopwatch
+public import LHA.Core.TimedWordDomains
 
 /-!
 Maximum-latency inexpressibility in continuous-time TPTL and STL,
 and in linear hybrid automata with their timed and stopwatch subclasses.
 -/
+
+@[expose] public section
 
 #print axioms Temporal.TPTLFullEF.preserves_holds
 #print axioms Temporal.finitelyVariable_iff_has_presentation

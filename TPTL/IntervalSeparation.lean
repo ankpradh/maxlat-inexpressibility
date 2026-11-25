@@ -1,5 +1,7 @@
-import TPTL.SignalRepresentation
-import TPTL.PositiveLatency
+module
+
+public import TPTL.SignalRepresentation
+public import TPTL.PositiveLatency
 
 /-!
 # Maximum-latency separation on standard timed state sequences
@@ -11,6 +13,8 @@ countermodels and the explicit-definition theorem through this correspondence.
 The encoding theorem concerns explicit TPTL definitions. It does not assume
 that arbitrary transformations of input traces are expressible in TPTL.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLQueues
 

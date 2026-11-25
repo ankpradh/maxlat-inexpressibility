@@ -1,11 +1,15 @@
-import Mathlib.Data.List.Basic
-import Common.Queue
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Data.List.Basic
+public import Common.Queue
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Push
 
 /-!
 # Finite colouring of numerical signal values
 -/
+
+@[expose] public section
 
 namespace Common.FiniteColouring
 

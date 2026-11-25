@@ -1,13 +1,15 @@
-import Common.Queue
-import Lean.Elab.Tactic.Omega
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.MetricSpace.Pseudo.Real
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Common.Queue
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Topology.Baire.Lemmas
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.MetricSpace.Pseudo.Real
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-!
 # Countable affine-cell obstruction
@@ -15,6 +17,8 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 Equalities determine a vector subspace of the finite-dimensional witness
 space. Strict inequalities select an open subset of that subspace.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

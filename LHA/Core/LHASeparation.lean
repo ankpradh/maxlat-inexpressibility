@@ -1,4 +1,6 @@
-import LHA.Core.ActualRunExtraction
+module
+
+public import LHA.Core.ActualRunExtraction
 
 /-!
 # Strict maximum-latency separation for linear hybrid automata
@@ -9,6 +11,8 @@ continuous variables and the observed time at the prefix boundary.  The
 paired arrival family has two more real parameters than that boundary state,
 so the countable-cell obstruction applies.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

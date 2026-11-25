@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MaxLatInexpressibility.tptl_not_expresses_maxLatency",
+    "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency",
+    "MaxLatInexpressibility.tptl_not_expresses_perPacket_maxLatency",
+    "MaxLatInexpressibility.tptl_nonStrict_not_expresses_perPacket_maxLatency",
+    "MaxLatInexpressibility.tptl_not_expresses_maxLatency_under_tptl_definitions",
+    "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency_under_tptl_definitions",
+    "MaxLatInexpressibility.tptl_not_expresses_maxLatency_under_interval_encoding",
+    "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency_under_interval_encoding",
+    "MaxLatInexpressibility.mtl_not_expresses_maxLatency",
+    "MaxLatInexpressibility.mtl_nonStrict_not_expresses_maxLatency",
+    "MaxLatInexpressibility.stl_not_expresses_maxLatency",
+    "MaxLatInexpressibility.stl_not_expresses_maxLatency_after_pointwise_transformation",
+    "MaxLatInexpressibility.stl_not_expresses_maxLatency_on_finite_words",
+    "MaxLatInexpressibility.lha_not_expresses_maxLatency",
+    "MaxLatInexpressibility.lha_not_expresses_maxLatency_from_initial_valuation",
+    "MaxLatInexpressibility.cassezLarsen_not_expresses_maxLatency",
+    "MaxLatInexpressibility.stopwatch_not_expresses_maxLatency"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

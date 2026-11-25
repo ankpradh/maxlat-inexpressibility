@@ -1,5 +1,7 @@
-import LHA.General.CLModel
-import LHA.General.SegmentSubdivision
+module
+
+public import LHA.General.CLModel
+public import LHA.General.SegmentSubdivision
 
 /-!
 # An invariant-free automaton for unrestricted linear invariants
@@ -13,6 +15,8 @@ disjunct on the open interior. Zero-duration pieces use the endpoint checks.
 This file defines the construction. Its timed-language equivalence is a
 separate proof obligation and is not assumed here.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

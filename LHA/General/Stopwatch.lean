@@ -1,14 +1,18 @@
-import LHA.General.Separation
-import LHA.General.FullRunEquivalence
+module
+
+public import LHA.General.Separation
+public import LHA.General.FullRunEquivalence
 
 /-!
-# The stopwatch subclass stated in the paper
+# Stopwatch automata with Boolean affine guards
 
-The earlier standard-stopwatch helpers reset clocks only to zero and use
-conjunctive location invariants. Here guards and invariants may have the full
-Boolean affine syntax, and every reset may use its own fixed nonnegative
-real constant. Full runs allow silent transitions and unobservable delays.
+In a `StopwatchTau`, every variable has rate zero or one in each location. Guards and invariants
+may be arbitrary Boolean combinations of affine comparisons, and each reset
+sets a variable to its own fixed nonnegative real constant. Runs allow silent
+transitions and unobservable delays.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

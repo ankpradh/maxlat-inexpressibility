@@ -1,4 +1,8 @@
-import LHA.General.NormalizeFlow
+module
+
+public import LHA.General.NormalizeFlow
+
+@[expose] public section
 
 namespace LHA.General
 

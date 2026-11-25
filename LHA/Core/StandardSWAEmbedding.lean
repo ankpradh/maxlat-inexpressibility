@@ -1,4 +1,6 @@
-import LHA.Core.PolyhedralInvariants
+module
+
+public import LHA.Core.PolyhedralInvariants
 
 /-!
 # Standard stopwatch automata as real-linear hybrid automata
@@ -8,6 +10,8 @@ stopwatch automata.  Stopwatch rates become singleton rate intervals, resets
 become diagonal affine assignments, and clock guards retain their standard
 meaning.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

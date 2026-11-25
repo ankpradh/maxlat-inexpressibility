@@ -1,4 +1,6 @@
-import TPTL.ClockVocabulary
+module
+
+public import TPTL.ClockVocabulary
 
 /-!
 # A history-sensitive Ehrenfeucht--Fraisse game for TPTL
@@ -8,6 +10,8 @@ valuation is represented by pointers to those times.  Consequently the
 partial-isomorphism condition compares a new current time with every time
 that may still be stored in a clock.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLFullEF
 

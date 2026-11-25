@@ -1,5 +1,7 @@
-import TPTL.OrderEF
-import TPTL.PeriodLabels
+module
+
+public import TPTL.OrderEF
+public import TPTL.PeriodLabels
 
 /-!
 # Full EF equivalence of unequal queue periods
@@ -8,6 +10,8 @@ Finite EF signatures give two different arrival-block lengths that cannot be
 distinguished at a prescribed rank.  Ordered-sum composition then appends the
 same departure block and the two common boundary points.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLPhaseEF
 

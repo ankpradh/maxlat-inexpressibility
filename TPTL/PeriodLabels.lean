@@ -1,6 +1,10 @@
-import TPTL.Periods
+module
+
+public import TPTL.Periods
 
 /-! # Event labels and order within a period -/
+
+@[expose] public section
 
 namespace Temporal.TwoBlockTime
 namespace Phase

@@ -1,6 +1,10 @@
-import TPTL.PeriodLabels
+module
+
+public import TPTL.PeriodLabels
 
 /-! # Periodic signals over all nonnegative real times -/
+
+@[expose] public section
 
 namespace Temporal.TwoBlockTime
 

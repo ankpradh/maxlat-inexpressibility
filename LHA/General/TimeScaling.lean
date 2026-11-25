@@ -1,7 +1,11 @@
-import LHA.General.CLRuns
-import LHA.Core.LHATimeScaling
+module
+
+public import LHA.General.CLRuns
+public import LHA.Core.LHATimeScaling
 
 /-! # Observed-time scaling with full continuous/discrete run semantics -/
+
+@[expose] public section
 
 namespace LHA.General
 

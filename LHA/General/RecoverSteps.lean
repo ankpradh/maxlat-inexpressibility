@@ -1,4 +1,8 @@
-import LHA.General.NormalizeRuns
+module
+
+public import LHA.General.NormalizeRuns
+
+@[expose] public section
 
 namespace LHA.General
 open LHA.Core

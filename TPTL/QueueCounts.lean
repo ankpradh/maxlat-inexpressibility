@@ -1,18 +1,24 @@
-import TPTL.IntervalSeparation
+module
+
+public import TPTL.IntervalSeparation
 
 /-!
 # Cumulative counts and ranked event timestamps
 
-The main countermodels enumerate arrivals and departures separately.
-These lemmas identify their rank-based latency condition with the paper's
-cumulative-count condition at every nonnegative real time.
+A `Queue` enumerates arrivals and departures separately.
+`Queue.maxLatency_iff_counts` shows that the per-packet condition
+`Queue.MaxLatency` is equivalent to the cumulative-count condition
+`a(t) ≤ d(t + δ)` for every time `t`, and the TPTL separations are restated
+with that condition.
 -/
+
+@[expose] public section
 
 namespace Temporal.TPTLQueues
 
 noncomputable section
 
-private def sequenceCount (f : ℕ → Time)
+def sequenceCount (f : ℕ → Time)
     (hf : ∀ t : Time, ∃ n, t < f n) (t : Time) : ℕ := Nat.find (hf t)
 
 private theorem lt_sequenceCount_iff (f : ℕ → Time) (hs : StrictMono f)

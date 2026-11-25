@@ -1,13 +1,17 @@
-import LHA.Core.StandardSWAEmbedding
+module
+
+public import LHA.Core.StandardSWAEmbedding
 
 /-!
 # Stopwatch automata with unobservable delays
 
-The Cassez--Larsen extension adds silent edges and locations in which elapsed
-time is omitted from the observed timed word.  Its stopwatches retain rates
-zero or one, and its assignments are resets.  The real-linear LHA semantics
-below is the direct interpretation of that syntax.
+A `CassezLarsenStopwatchAutomaton` has silent edges and locations in which
+elapsed time is omitted from the observed timed word. Every clock has rate
+zero or one, and every assignment is a reset. `cassezLarsenToRealLHA`
+interprets such an automaton as a `LinearHybridAutomaton`.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 
@@ -86,10 +90,9 @@ theorem cassezLarsenSWA_not_defines_fixedMaxLat {d : ℕ}
     (cassezLarsenToRealLHA A)
     (cassezLarsen_polyhedralInvariants A hinvariant) δ hδ hdefines
 
-/-- Timed-language equivalence transfers the separation.  Together with the
-Cassez--Larsen translation from LHA to stopwatch automata with unobservable
-delays, this gives the LHA corollary without imposing a particular encoding
-of the translation in the statement. -/
+/-- If a `LinearHybridAutomaton` `B` has the same observed timed language as
+a `CassezLarsenStopwatchAutomaton` `A` with standard location invariants,
+then `DefinesStrictScheduleMaxLat B δ` fails. -/
 theorem lha_not_defines_via_cassezLarsen_equivalence {d : ℕ}
     [Countable EdgeIdA] [Fintype VarB]
     (A : CassezLarsenStopwatchAutomaton LocA (Fin d)

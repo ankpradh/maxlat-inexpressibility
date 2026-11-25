@@ -1,7 +1,9 @@
-import LHA.Core.LinearHybridAutomata
-import LHA.Core.ParameterSpace
-import LHA.Words.ScheduleTrace
-import Mathlib.Data.List.OfFn
+module
+
+public import LHA.Core.LinearHybridAutomata
+public import LHA.Core.ParameterSpace
+public import LHA.Words.ScheduleTrace
+public import Mathlib.Data.List.OfFn
 
 /-!
 # The continuation recognizer induced by a linear hybrid automaton
@@ -11,6 +13,8 @@ silent transitions in observable locations may occur between two visible
 events.  The append theorem for observed runs then gives the continuation
 semantics required by the strict fooling argument.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

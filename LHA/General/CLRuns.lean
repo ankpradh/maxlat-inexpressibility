@@ -1,15 +1,18 @@
-import LHA.General.NormalizationGuards
+module
+
+public import LHA.General.NormalizationGuards
 
 /-!
-# Full finite-run semantics of the Cassez--Larsen model
+# Finite runs of linear hybrid automata
 
-Continuous and discrete transitions are separate, as in Definition 2 of
-Cassez and Larsen. In particular, successive continuous transitions are
-permitted without an intervening discrete edge. A continuous transition
-checks the invariant throughout its duration; a discrete transition checks
-its guard and the target invariant. Unobservable delays change continuous
-values without advancing observed time.
+`CLObservedRuns` combines continuous and discrete transitions in any order,
+so two continuous transitions may follow each other with different slopes. A
+continuous transition checks the invariant throughout its duration, and a
+discrete transition checks its guard and the target invariant. Delays in
+unobservable locations change the valuation without advancing observed time.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 

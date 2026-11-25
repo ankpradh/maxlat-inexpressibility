@@ -1,8 +1,12 @@
-import TPTL.BlockScale
+module
+
+public import TPTL.BlockScale
 
 /-!
 # A two-block periodic dense order realized by nonnegative real time
 -/
+
+@[expose] public section
 
 namespace Temporal.TwoBlockTime
 
@@ -163,7 +167,7 @@ theorem coord_surjective_Ico :
       dsimp at hpv
       linarith
 
-private instance : Nonempty (Phase a d) := ⟨.zero⟩
+instance : Nonempty (Phase a d) := ⟨.zero⟩
 
 def equivIco : Phase a d ≃ Set.Ico (0 : ℝ) 1 where
   toFun p := ⟨coord p, coord_nonneg p, coord_lt_one p⟩
@@ -240,7 +244,7 @@ theorem normalized_surjective_nonneg :
   dsimp [y]
   ring
 
-private instance : Nonempty (Point a d) := ⟨⟨0, .zero⟩⟩
+instance : Nonempty (Point a d) := ⟨⟨0, .zero⟩⟩
 
 def equivNonnegative : Point a d ≃ Time where
   toFun p := ⟨normalized p, normalized_nonneg p⟩

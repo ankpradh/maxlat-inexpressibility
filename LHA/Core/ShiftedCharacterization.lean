@@ -1,6 +1,10 @@
-import Common.Queue
+module
+
+public import Common.Queue
 
 /-! # Equivalent count formulation of maximum latency -/
+
+@[expose] public section
 
 namespace LHA.Core
 

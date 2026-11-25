@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "On the Inexpressibility of Maximum Latency in TPTL and LHA"
+  description: >-
+    Maximum latency with bound δ > 0 is the property that every packet entering
+    a queue departs within δ time units of its arrival, or equivalently that the
+    cumulative arrival and departure counts satisfy a(t) ≤ d(t + δ) at every
+    time t. This Lean development proves that the property cannot be expressed
+    in multiple standard formalisms: Timed Propositional Temporal Logic (TPTL),
+    Metric Temporal Logic (MTL), Linear Hybrid Automata (LHA), Timed Automata
+    (TA), Stopwatch Automata (SWA) and Signal Temporal Logic (STL).
+  authors: ["Ankit Pradhan", "Kenneth L. McMillan"]
+  responsible_maintainers: ["Ankit Pradhan"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [cs.LO, cs.FL]
+  msc2020: [03B44, 68Q45, 68Q60, 68V20]
+
+sources:
+  - title: "On the Inexpressibility of Maximum Latency in TPTL and LHA"
+    authors: ["Ankit Pradhan", "Kenneth L. McMillan"]
+    type: paper
+    # [TODO]: add `id` and `location` (arXiv or DOI) once the paper is public.
+    relationship: formalizes
+    note: >-
+      Formalizes the TPTL, MTL, STL, and LHA separation theorems together with
+      their corollaries for non-strict until, propositions defined in TPTL,
+      Cassez-Larsen automata, stopwatch automata, and arbitrary initial valuations.
+    author_endorsement: "participated"
+  - title: "On the expressiveness of TPTL and MTL"
+    authors: ["Patricia Bouyer", "Fabrice Chevalier", "Nicolas Markey"]
+    id: "doi:10.1016/j.ic.2009.10.004"
+    type: paper
+    location: "https://doi.org/10.1016/j.ic.2009.10.004"
+    relationship: background
+    note: >-
+      Source of the continuous-time semantics of TPTL and MTL over timed state
+      sequences that the formalization adopts.
+  - title: "The Impressive Power of Stopwatches"
+    authors: ["Franck Cassez", "Kim Guldstrand Larsen"]
+    id: "doi:10.1007/3-540-44618-4_12"
+    type: paper
+    location: "https://doi.org/10.1007/3-540-44618-4_12"
+    relationship: background
+    note: >-
+      Source of the linear hybrid automaton and stopwatch automaton models,
+      including integer coefficients and observable locations.
+
+status:
+  scope: >-
+    All separation results are formalized for every positive real
+    latency bound, with no sorry and only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: manual
+      models: []
+      framework: "n/a"
+      tool_setup: "Lean 4.35.0 with Mathlib v4.35.0"
+    - method: agent
+      models: ["gpt-5.4"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0 with Mathlib v4.35.0"
+      prompting_notes: >-
+        Wrote most of the Lean code, following detailed proof directions and
+        instructions from the author, who chose the statements and the proof
+        strategy and reviewed the result.
+  spend_usd: "not tracked"
+  notes: >-
+    The authors accept responsibility for the statements and the proofs.
+
+fidelity:
+  divergences: >-
+    Every Lean statement implies the corresponding result of the paper. The
+    STL and LHA statements use more general definitions than the standard
+    definitions of STL and LHA.
+
+review:
+  status: "author-verified"
+  reviewers: []
+  notes: >-
+    The statements in Challenge.lean were checked against the paper. Every
+    definition they use is a verbatim copy of the formalization's definition
+    under the same name, and Comparator checks that the copies agree.
+
+alignment:
+  namespace: "MaxLatInexpressibility"
+  statements:
+    - source: "Theorem thm:maxlat-tptl-ef-separation (continuous-time TPTL)"
+      lean: "MaxLatInexpressibility.tptl_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
+      note: "Also tptl_not_expresses_perPacket_maxLatency."
+    - source: "Corollary cor:maxlat-tptl-nonstrict-separation (non-strict until)"
+      lean: "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
+      note: "Also tptl_nonStrict_not_expresses_perPacket_maxLatency."
+    - source: "Corollary cor:tptl-defined-encoding-separation (TPTL definitions)"
+      lean: "MaxLatInexpressibility.tptl_not_expresses_maxLatency_under_tptl_definitions"
+      module: "Solution"
+      status: proved
+    - source: "Corollary cor:maxlat-mtl-separation (MTL)"
+      lean: "MaxLatInexpressibility.mtl_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
+      note: "Also mtl_nonStrict_not_expresses_maxLatency."
+    - source: "Theorem thm:maxlat-stl-separation (STL)"
+      lean: "MaxLatInexpressibility.stl_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
+      note: "Also the pointwise-transformation and finite-word variants."
+    - source: "Theorem thm:maxlat-strict-swa-lha-separation (LHA)"
+      lean: "MaxLatInexpressibility.lha_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
+      note: >-
+        Also cassezLarsen_not_expresses_maxLatency, stopwatch_not_expresses_maxLatency,
+        and lha_not_expresses_maxLatency_from_initial_valuation.
+
+acknowledgements: "This work was supported by the National Science Foundation under Grant No. 2422130."

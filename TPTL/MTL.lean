@@ -1,16 +1,31 @@
-import TPTL.PositiveLatency
+module
+
+public import TPTL.PositiveLatency
 
 /-!
 # The MTL consequence
 
 Metric until is translated by freezing the current time and testing the
 interval at the until witness. The bound clock is local to each occurrence.
-The translation preserves both continuous until conventions used in the paper.
+The translation preserves satisfaction under both strict and non-strict until.
 -/
+
+@[expose] public section
 
 namespace Temporal.MTL
 
-private def clockInterval (I : RatInterval) : TPTL AP Unit :=
+def NonStrictSat (w : Trace AP) (t : Time) : MTL AP → Prop
+  | .atom p => p ∈ w t
+  | .neg φ => ¬ NonStrictSat w t φ
+  | .and φ ψ => NonStrictSat w t φ ∧ NonStrictSat w t ψ
+  | .until φ I ψ =>
+      ∃ u : Time, t ≤ u ∧ I.Mem (Time.elapsed t u) ∧ NonStrictSat w u ψ ∧
+        ∀ v : Time, t ≤ v → v < u → NonStrictSat w v φ
+
+def NonStrictHolds (w : Trace AP) (φ : MTL AP) : Prop :=
+  NonStrictSat w 0 φ
+
+def clockInterval (I : RatInterval) : TPTL AP Unit :=
   match I.upper with
   | none => .clock () (if I.lowerClosed then .ge else .gt) I.lower
   | some u => .and
@@ -47,17 +62,6 @@ theorem translate_correct (φ : MTL AP) (w : Trace AP)
         exact ⟨u, htu, hI, hψ, hφ⟩
       · rintro ⟨u, htu, hI, hψ, hφ⟩
         exact ⟨u, htu, ⟨hψ, hI⟩, hφ⟩
-
-def NonStrictSat (w : Trace AP) (t : Time) : MTL AP → Prop
-  | .atom p => p ∈ w t
-  | .neg φ => ¬ NonStrictSat w t φ
-  | .and φ ψ => NonStrictSat w t φ ∧ NonStrictSat w t ψ
-  | .until φ I ψ =>
-      ∃ u : Time, t ≤ u ∧ I.Mem (Time.elapsed t u) ∧ NonStrictSat w u ψ ∧
-        ∀ v : Time, t ≤ v → v < u → NonStrictSat w v φ
-
-def NonStrictHolds (w : Trace AP) (φ : MTL AP) : Prop :=
-  NonStrictSat w 0 φ
 
 private theorem nonStrictSat_clockInterval (I : RatInterval) (w : Trace AP)
     (t : Time) (η : TPTL.Valuation Unit) :

@@ -1,6 +1,10 @@
-import TPTL.DefinitionalEncoding
+module
+
+public import TPTL.DefinitionalEncoding
 
 /-! Non-strict continuous until, with the same freeze and clock semantics. -/
+
+@[expose] public section
 
 namespace Temporal.TPTL
 

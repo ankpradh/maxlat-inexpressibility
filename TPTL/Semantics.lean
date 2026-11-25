@@ -1,16 +1,16 @@
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Dense-time semantics for MTL and TPTL
 
-This file formalizes the interval-based (continuous-time) semantics used in
-Bouyer--Chevalier--Markey, *On the expressiveness of TPTL and MTL*.
-
-Time is the subtype of nonnegative real numbers.  A trace is presented
-extensionally as its labeling function.  The countermodels will additionally
-be proved to be locally finite impulse traces, hence to induce timed state
-sequences of the kind used in the paper.
+This file defines the continuous-time semantics of MTL and TPTL. Time is
+the subtype of nonnegative real numbers, and a trace is presented
+extensionally as its labeling function.
 -/
+
+@[expose] public section
 
 namespace Temporal
 
@@ -77,7 +77,7 @@ def ge (q : ℚ) : RatInterval := ⟨q, none, true, false⟩
   simp [Mem, le]
 
 @[simp] theorem mem_eq {q : ℚ} {d : ℝ} : Mem (eq q) d ↔ d = (q : ℝ) := by
-  simp only [Mem, eq, if_true, Option.some.injEq]
+  simp only [Mem, eq, ite_true, Option.some.injEq]
   constructor
   · exact fun h => le_antisymm h.2 h.1
   · rintro rfl; exact ⟨le_rfl, le_rfl⟩

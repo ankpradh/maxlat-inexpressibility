@@ -1,9 +1,13 @@
-import LHA.Core.PairedAntichain
-import Mathlib.Topology.MetricSpace.Pseudo.Real
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import LHA.Core.PairedAntichain
+public import Mathlib.Topology.MetricSpace.Pseudo.Real
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 /-! # The open parameter cube and its arrival prefixes -/
+
+@[expose] public section
 
 namespace LHA.Core
 

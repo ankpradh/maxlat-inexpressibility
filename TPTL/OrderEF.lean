@@ -1,9 +1,11 @@
-import TPTL.BlockScale
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Prod
+module
+
+public import TPTL.BlockScale
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
 
 /-!
 # Finite Ehrenfeucht--Fraisse signatures for labelled linear orders
@@ -11,6 +13,8 @@ import Mathlib.Data.Fintype.Prod
 The construction is independent of discreteness.  A domain may contain a
 dense set of unlabelled points and finitely many labelled event points.
 -/
+
+@[expose] public section
 
 namespace Temporal.OrderEF
 
@@ -506,7 +510,7 @@ theorem finite_signature_pigeonhole [Fintype Label] [DecidableEq Label]
     have : card + 1 ≤ card := by simpa [card, S] using hcard
     omega
   rw [Function.Injective] at hnot
-  push_neg at hnot
+  push Not at hnot
   obtain ⟨i, j, heq, hij⟩ := hnot
   rcases lt_or_gt_of_ne hij with hij | hji
   · exact ⟨i.val, j.val, hij, heq⟩

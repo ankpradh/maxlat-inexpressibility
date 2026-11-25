@@ -1,4 +1,6 @@
-import LHA.Core.LHASeparation
+module
+
+public import LHA.Core.LHASeparation
 
 /-!
 # Time scaling for linear hybrid automata
@@ -9,6 +11,8 @@ run.  This file records that correspondence for both segments and observed
 runs.  It is used to turn the variable latency bound in the geometric
 separation into any prescribed positive bound.
 -/
+
+@[expose] public section
 
 namespace LHA.Core
 

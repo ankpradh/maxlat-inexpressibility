@@ -1,5 +1,7 @@
-import LHA.General.BooleanInvariants
-import Mathlib.Topology.Order.DenselyOrdered
+module
+
+public import LHA.General.BooleanInvariants
+public import Mathlib.Topology.Order.DenselyOrdered
 
 /-!
 # Linear guards for convex constraints on open continuous segments
@@ -10,6 +12,8 @@ segment, with the original invariant checked separately at its endpoints.
 For an affine trajectory, these open-interior checks are Boolean combinations
 of linear endpoint comparisons.
 -/
+
+@[expose] public section
 
 namespace LHA.General
 
