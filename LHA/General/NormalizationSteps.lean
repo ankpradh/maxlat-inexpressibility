@@ -6,9 +6,8 @@ public import LHA.General.CLRuns
 # Concrete entry and exit steps of the invariant-free construction
 
 Stored values are unchanged during a flow piece, and the extra clock
-measures its duration. This file checks the actual affine assignments and
-guards of the transformed automaton, rather than assuming their intended
-meaning.
+measures its duration. The lemmas compute the affine assignments and guards
+of the entry and exit edges of the transformed automaton.
 -/
 
 @[expose] public section

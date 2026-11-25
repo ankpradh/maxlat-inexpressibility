@@ -130,6 +130,24 @@ theorem stl_not_expresses_maxLatency_on_finite_words
       (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) :=
   STL.no_STL_defines_maximumLatency_even_when_every_arrival_departs convention Δ hΔ
 
+/-- Real interval constraints do not define maximum latency on finite valid
+words with strictly increasing timestamps. -/
+theorem stl_intervals_not_expresses_maxLatency_on_strict_words
+    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
+    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
+      STL.ExpressesOnStrictWords convention Δ φ :=
+  STL.RealIntervals.not_defines_maximumLatency_of_pos convention hΔ
+
+/-- The interval separation persists when all events occur before `3 * Δ`
+and every arrival eventually departs. -/
+theorem stl_intervals_not_expresses_maxLatency_on_bounded_strict_words
+    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
+    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
+      ∀ w : STL.Word, STL.StrictValid w → STL.EveryArrivalDeparts w →
+        (∀ e ∈ w, e.1 < 3 * Δ) →
+        (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) :=
+  STL.RealIntervals.not_defines_maximumLatency_on_fixed_window_of_pos convention hΔ
+
 open LHA.Core LHA.General Common.Labels
 
 /-- No linear hybrid automaton with finitely many locations and variables

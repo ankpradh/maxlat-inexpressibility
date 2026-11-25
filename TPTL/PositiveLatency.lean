@@ -5,8 +5,8 @@ public import TPTL.ValidQueues
 /-!
 # Maximum-latency separation for every positive real bound
 
-Refining the common period preserves rational clock comparisons.
-The order-game strategy and the freeze semantics remain unchanged.
+Refining the common period preserves rational clock comparisons, so the
+period of the countermodels can be chosen below any positive bound.
 -/
 
 @[expose] public section

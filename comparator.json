@@ -15,6 +15,8 @@
     "MaxLatInexpressibility.stl_not_expresses_maxLatency",
     "MaxLatInexpressibility.stl_not_expresses_maxLatency_after_pointwise_transformation",
     "MaxLatInexpressibility.stl_not_expresses_maxLatency_on_finite_words",
+    "MaxLatInexpressibility.stl_intervals_not_expresses_maxLatency_on_strict_words",
+    "MaxLatInexpressibility.stl_intervals_not_expresses_maxLatency_on_bounded_strict_words",
     "MaxLatInexpressibility.lha_not_expresses_maxLatency",
     "MaxLatInexpressibility.lha_not_expresses_maxLatency_from_initial_valuation",
     "MaxLatInexpressibility.cassezLarsen_not_expresses_maxLatency",

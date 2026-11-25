@@ -115,7 +115,7 @@ alignment:
       lean: "MaxLatInexpressibility.stl_not_expresses_maxLatency"
       module: "Solution"
       status: proved
-      note: "Also the pointwise-transformation and finite-word variants."
+      note: "Also the pointwise-transformation, finite-word, and strict-word interval variants."
     - source: "Theorem thm:maxlat-strict-swa-lha-separation (LHA)"
       lean: "MaxLatInexpressibility.lha_not_expresses_maxLatency"
       module: "Solution"

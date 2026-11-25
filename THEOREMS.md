@@ -44,6 +44,23 @@ The declarations belong to the namespace `STL`, except for the shared lemma `Com
 
 The count-signal calculations are first proved for latency bound one in [UnitCountermodels.lean](STL/UnitCountermodels.lean). [Countermodels.lean](STL/Countermodels.lean) then rescales the construction to every positive real bound and represents each trace as a finite list of timestamped events. These results hold for strict until and for non-strict until whose left operand is required on $[t,u)$, including the convention that also requires the left operand at the witness time $u$.
 
+### Results on strict finite words
+
+We also consider valid finite words whose timestamps are strictly increasing. When the delay set of every until is a finite Boolean combination of comparisons with nonnegative real thresholds, maximum latency remains inexpressible on these words. When the delay set may be any set of reals, a formula defining maximum latency exists for every until convention with non-computable functions.
+
+The declaration names in this subsection omit the common namespace prefix `STL`, except for the shared lemma `Common.LinearArithmetic.forall_rat_implies_forall_real`, whose full name is given.
+
+| Argument or result | Lean source | Declarations |
+| --- | --- | --- |
+| Strict finite words and expressibility | [Words.lean](STL/Words.lean) | `StrictTimed`, `StrictValid`, `ExpressesOnStrictWords` |
+| Standard real intervals and their separation | [Syntax.lean](STL/Intervals/Syntax.lean), [Separation.lean](STL/Intervals/Separation.lean) | `Interval`, `Formula.untilInterval`, `StandardIntervals.UsesIntervals`, `StandardIntervals.not_defines_maximumLatency_of_pos` |
+| Separation with rational thresholds | [Separation.lean](STL/Intervals/Rational/Separation.lean) | `RationalIntervals.countermodels`, `RationalIntervals.not_defines_maximumLatency_of_pos` |
+| Transfer from rational to real thresholds | [Transfer.lean](Common/LinearArithmetic/Transfer.lean), [Separation.lean](STL/Intervals/Real/Separation.lean) | `Common.LinearArithmetic.forall_rat_implies_forall_real`, `RealIntervals.Expr.real_countermodels` |
+| Separation with real thresholds | [Separation.lean](STL/Intervals/Real/Separation.lean) | `RealIntervals.not_defines_maximumLatency_of_pos`, `RealIntervals.not_defines_maximumLatency_on_fixed_window_of_pos` |
+| Definability with arbitrary delay sets | [Definability.lean](STL/ArbitraryDelays/Definability.lean) | `latencyFormulaFor_correct`, `exists_STL_defines_maximumLatency_all_conventions` |
+
+Every single interval with nonnegative endpoints is a finite Boolean combination of thresholds, so the separation for `RealIntervals.UsesIntervals` implies the one for `StandardIntervals.UsesIntervals`.
+
 ## LHA, TA, and SWA
 
 The LHA proof uses parameterized finite timed words in which all arrivals precede all departures. A word satisfies the latency bound when its arrival and departure parameter vectors are equal, and violates the bound when the vectors differ. Consequently, an automaton expressing maximum latency must have disjoint sets of boundary configurations of accepting runs for distinct parameters. 

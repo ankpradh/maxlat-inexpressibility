@@ -28,8 +28,9 @@ def InvariantAlongChange [Fintype Var]
     (p : LinearConstraint Var) (v z : LHValuation Var) : Prop :=
   ∀ u : ℝ, 0 ≤ u → u ≤ 1 → p.eval (advanceByChange v z u)
 
-/-- Coordinate changes and duration determine an exact segment constraint,
-including duration zero. No endpoint-only approximation is used. -/
+/-- The coordinate change `z` over duration `d` respects the rate bounds,
+and the invariant holds at every point of the segment, including when the
+duration is zero. -/
 def ChangeFeasible [Fintype Var]
     (A : LinearHybridAutomaton Loc Var Label EdgeId)
     (q : Loc) (v : LHValuation Var) (d : ℝ) (z : LHValuation Var) : Prop :=

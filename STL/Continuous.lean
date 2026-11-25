@@ -9,7 +9,7 @@ public import Mathlib.Data.List.Dedup
 
 All temporal witnesses and intermediate points range over nonnegative real
 times. Atomic predicates are arbitrary predicates of the current numerical
-pair. Intervals may be bounded, unbounded, open, closed, or punctual.
+pair. The delay set of an until may be any set of reals.
 
 The three until conventions below cover strict until, the usual half-open
 non-strict until, and the convention that also tests the left operand at the

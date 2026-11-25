@@ -42,9 +42,11 @@ The proofs use Lean's standard axioms `propext`, `Classical.choice`, and `Quot.s
 
 | Directory | Contents |
 | --- | --- |
-| `Common/` | Cumulative counts, event labels, and the finite-colouring argument. |
+| `Common/` | Cumulative counts, finite schedule counts, event labels, finite colouring, and linear-arithmetic quantifier elimination. |
 | `TPTL/` | Continuous-time semantics, EF games, periodic traces, interval representations, proposition substitution, and the MTL translation. |
-| `STL/` | Semantics over count signals, agreement on atomic predicates, and finite queue counterexamples. |
+| `STL/` | Semantics, finite queue words, count traces, agreement on atomic predicates, and separation proofs. |
+| `STL/Intervals/` | Explicit real intervals, delay-set admissibility, and interval separation on strict finite words. |
+| `STL/ArbitraryDelays/` | Formulas for arbitrary delay sets on strict finite words. |
 | `LHA/Words/` | Parameterized arrival and departure times and their cumulative counts. |
 | `LHA/Core/` | The boundary-configuration argument for invariant-free LHA and its timed and stopwatch automata consequences. |
 | `LHA/General/` | Elimination of Boolean linear invariants, preservation of observed languages, time scaling, and the general LHA separation. |

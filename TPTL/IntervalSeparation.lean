@@ -101,8 +101,7 @@ theorem not_defines_intervalQueues_nonStrict_of_pos [DecidableEq Clock]
   simpa only [TimedStateSequence.nonStrictHolds_iff_signal,
     Queue.intervalPresentation_signal] using hφ Q
 
-/-- The nondefinability statement may quantify over all interval
-presentations, rather than the particular presentation constructed above. -/
+/-- The nondefinability holds for every interval presentation of every queue. -/
 theorem not_defines_all_intervalQueues_of_pos [DecidableEq Clock]
     {δ : ℝ} (hδ : 0 < δ) :
     ¬ ∃ φ : TPTL Phase.QueueAtom Clock,

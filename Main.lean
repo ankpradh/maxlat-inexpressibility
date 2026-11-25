@@ -3,6 +3,8 @@ module
 public import TPTL.QueueCounts
 public import TPTL.MTL
 public import STL.CountSignals
+public import STL.Intervals.Separation
+public import STL.ArbitraryDelays.Definability
 public import LHA.General.FullRunEquivalence
 public import LHA.General.TimeScaling
 public import LHA.General.InitialValuation
@@ -33,6 +35,15 @@ and in linear hybrid automata with their timed and stopwatch subclasses.
 #print axioms STL.no_STL_defines_maximumLatency_even_when_every_arrival_departs
 #print axioms STL.no_STL_defines_maximumLatency_on_count_traces
 #print axioms STL.no_pointwise_transformation_defines_maximumLatency_on_count_traces
+
+#print axioms Common.LinearArithmetic.forall_rat_implies_forall_real
+#print axioms STL.RealIntervals.countermodels
+#print axioms STL.RealIntervals.not_defines_maximumLatency_of_pos
+#print axioms STL.RealIntervals.not_defines_maximumLatency_on_fixed_window_of_pos
+#print axioms STL.StandardIntervals.not_defines_maximumLatency_of_pos
+#print axioms STL.StandardIntervals.not_defines_maximumLatency_on_fixed_window_of_pos
+#print axioms STL.latencyFormulaFor_correct
+#print axioms STL.exists_STL_defines_maximumLatency_all_conventions
 
 #print axioms LHA.General.normalization_language_equivalence
 #print axioms LHA.General.unrestrictedFiniteLHA_not_expresses_maxLat

@@ -103,7 +103,7 @@ namespace MTL
 variable {AP : Type*}
 
 /-- Interval-based satisfaction. The witness and all intermediate observations
-range over every nonnegative real time, not merely event positions. -/
+range over every nonnegative real time. -/
 def Sat (κ : Trace AP) (t : Time) : MTL AP → Prop
   | .atom p => p ∈ κ t
   | .and φ ψ => Sat κ t φ ∧ Sat κ t ψ

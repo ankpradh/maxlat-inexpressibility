@@ -359,7 +359,7 @@ def intermediate : UntilConvention → ℝ → ℝ → ℝ → Prop
   | .halfOpen, t, u, v => t ≤ v ∧ v < u
   | .closed, t, u, v => t ≤ v ∧ v ≤ u
 
-/-- Boolean STL formulas. The interval of an until may be any set of reals. -/
+/-- Boolean STL formulas. The delay set of an until may be any set of reals. -/
 inductive Formula where
   | atom (p : Predicate)
   | top
@@ -420,6 +420,43 @@ def CountTrace.maximumLatency (w : CountTrace) (Δ : ℝ) : Prop :=
 def ExpressesOnCountTraces (convention : UntilConvention) (Δ : ℝ) (φ : Formula) : Prop :=
   ∀ w : CountTrace,
     sat convention w.signal φ 0 ↔ w.maximumLatency Δ
+
+/-- Every pair of successive event positions has strictly increasing time.
+This excludes ties between arrivals and departures as well as within either event type. -/
+def StrictTimed (w : Word) : Prop :=
+  (∀ q ∈ w, 0 ≤ q.1) ∧ w.Pairwise (fun q q' => q.1 < q'.1)
+
+/-- A valid queue word whose event times are globally strict. -/
+def StrictValid (w : Word) : Prop := StrictTimed w ∧ Valid w
+
+/-- A definition of maximum latency on the strict finite-word domain. -/
+def ExpressesOnStrictWords (c : UntilConvention) (Δ : ℝ) (φ : Formula) : Prop :=
+  ∀ w : Word, StrictValid w →
+    (sat c (signal w) φ 0 ↔ MaximumLatency Δ w)
+
+namespace TemporalEF
+
+def delays : Formula → List (Set ℝ)
+  | .atom _ | .top => []
+  | .neg φ => delays φ
+  | .and φ ψ => delays φ ++ delays ψ
+  | .until I φ ψ => I :: (delays φ ++ delays ψ)
+
+end TemporalEF
+
+namespace RealIntervals
+
+inductive RealSet : Set ℝ → Prop
+  | lt (a : ℝ) (ha : 0 ≤ a) : RealSet (Set.Iio a)
+  | eq (a : ℝ) (ha : 0 ≤ a) : RealSet {a}
+  | compl {I} : RealSet I → RealSet Iᶜ
+  | inter {I J} : RealSet I → RealSet J → RealSet (I ∩ J)
+
+/-- Every delay constraint is a finite Boolean combination of real thresholds. -/
+def UsesIntervals (φ : STL.Formula) : Prop :=
+  ∀ I ∈ STL.TemporalEF.delays φ, RealSet I
+
+end RealIntervals
 
 end
 end STL
@@ -872,6 +909,24 @@ theorem stl_not_expresses_maxLatency_on_finite_words
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
     ¬ ∃ φ, ∀ w : STL.Word, STL.Valid w → STL.EveryArrivalDeparts w →
       (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) := by
+  sorry
+
+/-- Real interval constraints do not define maximum latency on finite valid
+words with strictly increasing timestamps. -/
+theorem stl_intervals_not_expresses_maxLatency_on_strict_words
+    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
+    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
+      STL.ExpressesOnStrictWords convention Δ φ := by
+  sorry
+
+/-- The interval separation persists when all events occur before `3 * Δ`
+and every arrival eventually departs. -/
+theorem stl_intervals_not_expresses_maxLatency_on_bounded_strict_words
+    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
+    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
+      ∀ w : STL.Word, STL.StrictValid w → STL.EveryArrivalDeparts w →
+        (∀ e ∈ w, e.1 < 3 * Δ) →
+        (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) := by
   sorry
 
 open LHA.Core LHA.General Common.Labels
