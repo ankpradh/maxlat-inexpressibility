@@ -14,8 +14,8 @@ Equivalently, every arrival has a corresponding departure within $\Delta$ time u
 
 The formalization establishes the following for every positive real latency bound.
 
-- **TPTL and MTL.** Future Timed Propositional Temporal Logic (TPTL) with rational clock constants cannot express maximum latency under continuous-time semantics. This holds for strict and non-strict until, and when propositions are defined by TPTL formulas. A translation from MTL to TPTL gives the same separation for future MTL with rational interval endpoints.
-- **STL.** Boolean Signal Temporal Logic (STL) over cumulative arrival and departure counts cannot express maximum latency, even with arbitrary atomic predicates on the pair of counts. This also holds after any fixed pointwise transformation of the count signal.
+- **TPTL and MTL.** Future Timed Propositional Temporal Logic (TPTL) with rational clock constants cannot express maximum latency under continuous-time semantics. This holds for strict and non-strict until. A translation from MTL to TPTL gives the same separation for future MTL with rational interval endpoints.
+- **STL.** Boolean Signal Temporal Logic (STL) over cumulative arrival and departure counts cannot express maximum latency on finite traces with strictly increasing timestamps, even with arbitrary atomic predicates on the pair of counts and intervals with arbitrary real endpoints.
 - **LHA, TA, and SWA.** Nondeterministic Linear Hybrid Automata (LHA) with bounded rate intervals, affine assignments, and invariants given by arbitrary Boolean combinations of linear comparisons cannot express maximum latency over finite timed words. Silent transitions and unobservable delays are permitted. The separation extends to timed and stopwatch automata by inclusion in LHA, including the Cassez–Larsen model. Any fixed initial valuation is allowed.
 
 Use [THEOREMS.md](THEOREMS.md) to identify the Lean declarations corresponding to the paper's definitions and results.

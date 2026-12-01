@@ -36,65 +36,6 @@ theorem tptl_nonStrict_not_expresses_maxLatency {Clock : Type*} [DecidableEq Clo
           Q.departureCount ⟨(t : ℝ) + δ, add_nonneg t.property hδ.le⟩ :=
   Temporal.TPTLQueues.not_defines_cumulative_maxLatency_nonStrict_of_pos hδ
 
-/-- The TPTL separation with maximum latency stated per packet. -/
-theorem tptl_not_expresses_perPacket_maxLatency {Clock : Type*} [DecidableEq Clock]
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL TwoBlockTime.Phase.QueueAtom Clock,
-      ∀ Q : Queue, TPTL.Holds Q.signal φ ↔ Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_validQueues_of_pos hδ
-
-theorem tptl_nonStrict_not_expresses_perPacket_maxLatency {Clock : Type*}
-    [DecidableEq Clock] {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL TwoBlockTime.Phase.QueueAtom Clock,
-      ∀ Q : Queue, TPTL.NonStrictHolds Q.signal φ ↔ Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_validQueues_nonStrict_of_pos hδ
-
-/-- The separation persists when the propositions of the formula are
-themselves defined by TPTL formulas over arrivals and departures. -/
-theorem tptl_not_expresses_maxLatency_under_tptl_definitions
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      TPTL.Holds (TPTL.definedSignal θ Q.signal) φ ↔ Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_under_tptl_encoding_of_pos θ hδ
-
-theorem tptl_nonStrict_not_expresses_maxLatency_under_tptl_definitions
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      TPTL.NonStrictHolds (TPTL.nonStrictDefinedSignal θ Q.signal) φ ↔
-        Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_under_nonStrict_tptl_encoding_of_pos θ hδ
-
-/-- The separation persists when the propositions of the formula are
-themselves defined by TPTL formulas over arrivals and departures, and the
-trace is presented by any timed state sequence with that signal. -/
-theorem tptl_not_expresses_maxLatency_under_interval_encoding
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    (E : Queue → TimedStateSequence AP)
-    (hE : ∀ Q, (E Q).signal = TPTL.definedSignal θ Q.signal)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      (E Q).Holds φ ↔ Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_under_interval_encoding_of_pos θ E hE hδ
-
-theorem tptl_nonStrict_not_expresses_maxLatency_under_interval_encoding
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    (E : Queue → TimedStateSequence AP)
-    (hE : ∀ Q, (E Q).signal = TPTL.nonStrictDefinedSignal θ Q.signal)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      (E Q).NonStrictHolds φ ↔ Q.MaxLatency δ :=
-  Temporal.TPTLQueues.not_defines_under_interval_encoding_nonStrict_of_pos θ E hE hδ
-
 /-- No continuous-time MTL formula with rational interval endpoints defines
 maximum latency on valid queue traces. -/
 theorem mtl_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
@@ -111,42 +52,16 @@ theorem mtl_nonStrict_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
 defines maximum latency, under any of the three until conventions. -/
 theorem stl_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, STL.ExpressesOnCountTraces convention Δ φ :=
-  STL.no_STL_defines_maximumLatency_on_count_traces convention Δ hΔ
+    ¬ ∃ φ : STL.Formula, STL.RationalIntervals.UsesIntervals φ ∧
+      STL.ExpressesOnStrictWords convention Δ φ :=
+  STL.RationalIntervals.not_defines_maximumLatency_of_pos convention hΔ
 
-/-- The STL separation after any fixed pointwise transformation of the
-count signal. -/
-theorem stl_not_expresses_maxLatency_after_pointwise_transformation
-    (g : (ℝ × ℝ) → ℝ × ℝ) (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, ∀ w : STL.CountTrace,
-      STL.sat convention (fun t => g (w.signal t)) φ 0 ↔ w.maximumLatency Δ :=
-  STL.no_pointwise_transformation_defines_maximumLatency_on_count_traces g convention Δ hΔ
-
-/-- The STL separation on finite valid event lists in which every arrival
-eventually departs. -/
-theorem stl_not_expresses_maxLatency_on_finite_words
-    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, ∀ w : STL.Word, STL.Valid w → STL.EveryArrivalDeparts w →
-      (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) :=
-  STL.no_STL_defines_maximumLatency_even_when_every_arrival_departs convention Δ hΔ
-
-/-- Real interval constraints do not define maximum latency on finite valid
-words with strictly increasing timestamps. -/
-theorem stl_intervals_not_expresses_maxLatency_on_strict_words
+/-- The STL separation with real thresholds. -/
+theorem stl_real_endpoints_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
     ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
       STL.ExpressesOnStrictWords convention Δ φ :=
   STL.RealIntervals.not_defines_maximumLatency_of_pos convention hΔ
-
-/-- The interval separation persists when all events occur before `3 * Δ`
-and every arrival eventually departs. -/
-theorem stl_intervals_not_expresses_maxLatency_on_bounded_strict_words
-    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
-      ∀ w : STL.Word, STL.StrictValid w → STL.EveryArrivalDeparts w →
-        (∀ e ∈ w, e.1 < 3 * Δ) →
-        (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) :=
-  STL.RealIntervals.not_defines_maximumLatency_on_fixed_window_of_pos convention hΔ
 
 open LHA.Core LHA.General Common.Labels
 

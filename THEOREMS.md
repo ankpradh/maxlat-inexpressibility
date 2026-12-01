@@ -8,58 +8,43 @@ Results appear in the order of the corresponding paper sections, with their LaTe
 
 We use an Ehrenfeucht–Fraïssé (EF) game to show that no TPTL formula expresses maximum latency. In this game, Spoiler selects times in either of two traces, and Duplicator responds in the other trace. A winning strategy for Duplicator over sufficiently many rounds ensures that a given formula has the same truth value on both traces. For each proposed defining formula, the proof constructs two periodic queue traces with such a strategy, although only one satisfies maximum latency.
 
-The remaining results establish equivalence of interval and signal representations, justify proposition substitution, and transfer the separation to MTL through a satisfaction-preserving translation.
-
 All declaration names in this section omit the common namespace prefix `Temporal`.
 
 | Paper result | Lean source | Declarations |
 | --- | --- | --- |
+| Count and timestamp equivalence (`lem:maxlat-count-timestamps`) | [QueueCounts.lean](TPTL/QueueCounts.lean) | `TPTLQueues.Queue.maxLatency_iff_counts` |
 | Preservation for continuous TPTL (`lem:tptl-ef-preservation`) | [FullEF.lean](TPTL/FullEF.lean) | `TPTLFullEF.preserves`, `TPTLFullEF.preserves_holds` |
-| Finite game types (`lem:finite-order-game-types`) | [OrderEF.lean](TPTL/OrderEF.lean) | `OrderEF.signature_eq_ef`, `OrderEF.finite_signature_pigeonhole`, `OrderEF.EF.sum` |
+| Finite signatures (`lem:finite-order-game-types`) | [OrderEF.lean](TPTL/OrderEF.lean) | `OrderEF.signature_eq_ef`, `OrderEF.finite_signature_pigeonhole`, `OrderEF.EF.sum` |
+| Phase strategies (`lem:tptl-phase-strategy`) | [TimedLift.lean](TPTL/TimedLift.lean) | `TPTLTimedLift.phaseEF_to_timedEF` |
 | Validity of the periodic queues (`lem:tptl-periodic-validity`) | [ValidQueues.lean](TPTL/ValidQueues.lean) | `TPTLQueues.periodic_causal`, `TPTLQueues.periodic_distinct`, `TPTLQueues.periodic_locallyFinite`, `TPTLQueues.periodicQueue` |
-| Indistinguishable periodic traces (`lem:tptl-periodic-ef-pair`) | [PhaseEF.lean](TPTL/PhaseEF.lean), [TimedLift.lean](TPTL/TimedLift.lean), [PositiveLatency.lean](TPTL/PositiveLatency.lean) | `TPTLPhaseEF.exists_unequal_phase_ef`, `TPTLTimedLift.phaseEF_to_timedEF`, `TPTLQueues.periodic_indistinguishable_le` |
-| Continuous-time TPTL separation (`thm:maxlat-tptl-ef-separation`) | [PositiveLatency.lean](TPTL/PositiveLatency.lean) | `TPTLQueues.validQueue_countermodels_of_pos`, `TPTLQueues.not_defines_validQueues_of_pos` |
-| Non-strict continuous until (`cor:maxlat-tptl-nonstrict-separation`) | [NonStrict.lean](TPTL/NonStrict.lean), [PositiveLatency.lean](TPTL/PositiveLatency.lean) | `TPTL.sat_nonStrictToStrict`, `TPTLQueues.not_defines_validQueues_nonStrict_of_pos` |
-| Equivalence of interval and signal representations (`lem:tptl-interval-signal-equivalence`) | [IntervalSemantics.lean](TPTL/IntervalSemantics.lean), [SignalRepresentation.lean](TPTL/SignalRepresentation.lean) | `TimedStateSequence.sat_iff_signal`, `TimedStateSequence.nonStrictSat_iff_signal`, `finitelyVariable_iff_has_presentation` |
-| Substitution of propositions (`lem:tptl-defined-proposition-substitution`) | [DefinitionalEncoding.lean](TPTL/DefinitionalEncoding.lean) | `TPTL.sat_expandDefinitions`, `TPTL.holds_expandDefinitions` |
-| Separation under TPTL definitions (`cor:tptl-defined-encoding-separation`) | [IntervalSeparation.lean](TPTL/IntervalSeparation.lean) | `TPTLQueues.not_defines_under_interval_encoding_of_pos`, `TPTLQueues.not_defines_under_interval_encoding_nonStrict_of_pos` |
+| Indistinguishable periodic traces (`lem:tptl-periodic-ef-pair`) | [PhaseEF.lean](TPTL/PhaseEF.lean), [PositiveLatency.lean](TPTL/PositiveLatency.lean) | `TPTLPhaseEF.exists_unequal_phase_ef`, `TPTLQueues.periodic_indistinguishable_le` |
+| Continuous-time TPTL separation (`thm:maxlat-tptl-ef-separation`) | [PositiveLatency.lean](TPTL/PositiveLatency.lean), [QueueCounts.lean](TPTL/QueueCounts.lean) | `TPTLQueues.validQueue_countermodels_of_pos`, `TPTLQueues.not_defines_cumulative_maxLatency_of_pos` |
+| Non-strict continuous until (`cor:maxlat-tptl-nonstrict-separation`) | [NonStrict.lean](TPTL/NonStrict.lean), [QueueCounts.lean](TPTL/QueueCounts.lean) | `TPTL.sat_nonStrictToStrict`, `TPTLQueues.not_defines_cumulative_maxLatency_nonStrict_of_pos` |
 | MTL separation (`cor:maxlat-mtl-separation`) | [MTL.lean](TPTL/MTL.lean) | `MTL.translate_correct`, `MTL.translate_nonStrict_correct`, `MTL.not_defines_maximumLatency_of_pos`, `MTL.not_defines_maximumLatency_nonStrict_of_pos` |
 
-In the TPTL construction, we list arrival and departure times by their indices, but in the paper, we also use cumulative counts. The equivalence between these two forms is proved by `TPTLQueues.Queue.maxLatency_iff_counts` in [QueueCounts.lean](TPTL/QueueCounts.lean), which also contains `TPTLQueues.not_defines_cumulative_maxLatency_of_pos` and `TPTLQueues.not_defines_cumulative_maxLatency_nonStrict_of_pos` for the count formulation under strict and non-strict until, respectively.
+In the TPTL construction, we list arrival and departure times by their indices, and the paper states maximum latency with cumulative counts. `TPTLQueues.Queue.maxLatency_iff_counts` relates the two forms, so the per-packet results `TPTLQueues.not_defines_validQueues_of_pos` and `TPTLQueues.not_defines_validQueues_nonStrict_of_pos` in [PositiveLatency.lean](TPTL/PositiveLatency.lean) give the count formulation.
+
+Beyond the paper, the formalization proves that the separation persists when the propositions are themselves defined by TPTL formulas over arrivals and departures, and when the trace is presented by any timed state sequence with that signal. These results are `TimedStateSequence.sat_iff_signal` and `finitelyVariable_iff_has_presentation` in [IntervalSemantics.lean](TPTL/IntervalSemantics.lean) and [SignalRepresentation.lean](TPTL/SignalRepresentation.lean), `TPTL.holds_expandDefinitions` in [DefinitionalEncoding.lean](TPTL/DefinitionalEncoding.lean), and `TPTLQueues.not_defines_under_interval_encoding_of_pos` in [IntervalSeparation.lean](TPTL/IntervalSeparation.lean).
 
 For the game construction, we describe time by a period number and a position within that period. The ordered sets in [DenseBlock.lean](TPTL/DenseBlock.lean) and [Periods.lean](TPTL/Periods.lean) are related to the nonnegative real timeline by order isomorphisms, so these coordinates include every time at which a formula can be evaluated. Extending the phase strategy to the complete periodic traces also requires preservation of clock comparisons. The common-denominator construction and the corresponding comparison results are proved in [RationalGrid.lean](TPTL/RationalGrid.lean).
 
 ## STL
 
-For STL, we choose two distinct departure counts that no atomic predicate of the formula can distinguish when paired with a common arrival count. The resulting finite queue traces have cumulative-count signals that differ only at those selected values. Induction on formulas proves agreement on every subformula at every time, although only one trace satisfies maximum latency.
+For STL, we compare two finite queue traces made of four bursts of closely spaced arrivals or departures. Their signals differ only between two arrival counts that no atomic predicate of the formula distinguishes, and an EF game on the bursts shows that the formula has the same truth value on both traces, although only one satisfies maximum latency. Rational endpoints are handled on a grid of rational step `T`, and real endpoints follow by transfer through linear arithmetic.
 
-The declarations belong to the namespace `STL`, except for the shared lemma `Common.FiniteColouring.homogeneous_pair`, whose full name is given.
+The declaration names in this section omit the common namespace prefix `STL`, except for the shared lemma `Common.LinearArithmetic.forall_rat_implies_forall_real`, whose full name is given.
 
-| Paper argument or result | Lean source | Declarations |
+| Paper result | Lean source | Declarations |
 | --- | --- | --- |
-| One pair of counts agreeing on every atom | [FiniteColouring.lean](Common/FiniteColouring.lean), [Continuous.lean](STL/Continuous.lean) | `Common.FiniteColouring.homogeneous_pair`, `separating_counts` |
-| Preservation of satisfaction from agreement on atoms | [Continuous.lean](STL/Continuous.lean) | `sat_congr` |
-| STL separation (`thm:maxlat-stl-separation`) | [Countermodels.lean](STL/Countermodels.lean), [CountSignals.lean](STL/CountSignals.lean) | `countermodels`, `no_STL_defines_maximumLatency_even_when_every_arrival_departs`, `no_STL_defines_maximumLatency_on_count_traces` |
-| Separation after a fixed pointwise transformation | [Continuous.lean](STL/Continuous.lean), [CountSignals.lean](STL/CountSignals.lean) | `sat_composePredicates`, `no_pointwise_transformation_defines_maximumLatency_on_count_traces` |
+| Preservation under the EF game | [TemporalEF.lean](STL/TemporalEF.lean) | `TemporalEF.preserves`, `TemporalEF.preserves_at_zero` |
+| Burst traces (`lem:stl-burst-traces`) | [Bursts.lean](STL/Intervals/Rational/Bursts.lean), [QueueProperties.lean](STL/Intervals/Rational/QueueProperties.lean), [Placement.lean](STL/Intervals/Rational/Placement.lean) | `RationalIntervals.queue`, `RationalIntervals.strictValid_queue`, `RationalIntervals.all_depart`, `RationalIntervals.queue_bounded`, `RationalIntervals.maximumLatency_good`, `RationalIntervals.not_maximumLatency_bad` |
+| Indistinguishable burst traces (`lem:stl-burst-ef-pair`) | [CountBlocks.lean](STL/CountBlocks.lean), [Phase.lean](STL/Intervals/Rational/Phase.lean), [MetricLift.lean](STL/Intervals/Rational/MetricLift.lean) | `CountBlocks.indistinguishable_cuts`, `RationalIntervals.phase_EF`, `RationalIntervals.MetricLift.lift` |
+| STL separation (`thm:maxlat-stl-separation`) | [Separation.lean](STL/Intervals/Rational/Separation.lean) | `RationalIntervals.countermodels`, `RationalIntervals.not_defines_maximumLatency_of_pos` |
+| Real endpoints (`cor:maxlat-stl-real-endpoints`) | [Transfer.lean](Common/LinearArithmetic/Transfer.lean), [RationalUniform.lean](STL/Intervals/Real/RationalUniform.lean), [Separation.lean](STL/Intervals/Real/Separation.lean) | `Common.LinearArithmetic.forall_rat_implies_forall_real`, `RealIntervals.Expr.uniform_rational_countermodels`, `RealIntervals.Expr.real_countermodels`, `RealIntervals.not_defines_maximumLatency_of_pos` |
 
-The count-signal calculations are first proved for latency bound one in [UnitCountermodels.lean](STL/UnitCountermodels.lean). [Countermodels.lean](STL/Countermodels.lean) then rescales the construction to every positive real bound and represents each trace as a finite list of timestamped events. These results hold for strict until and for non-strict until whose left operand is required on $[t,u)$, including the convention that also requires the left operand at the witness time $u$.
+The delay set of each until is a finite Boolean combination of comparisons with nonnegative thresholds, which includes every interval. `StandardIntervals.not_defines_maximumLatency_of_pos` in [Separation.lean](STL/Intervals/Separation.lean) states the result for single intervals with explicit endpoints. The results hold under strict until, under non-strict until with the left operand on $[t,u)$, and under the convention that also requires the left operand at the witness time $u$.
 
-### Results on strict finite words
-
-We also consider valid finite words whose timestamps are strictly increasing. When the delay set of every until is a finite Boolean combination of comparisons with nonnegative real thresholds, maximum latency remains inexpressible on these words. When the delay set may be any set of reals, a formula defining maximum latency exists for every until convention with non-computable functions.
-
-The declaration names in this subsection omit the common namespace prefix `STL`, except for the shared lemma `Common.LinearArithmetic.forall_rat_implies_forall_real`, whose full name is given.
-
-| Argument or result | Lean source | Declarations |
-| --- | --- | --- |
-| Strict finite words and expressibility | [Words.lean](STL/Words.lean) | `StrictTimed`, `StrictValid`, `ExpressesOnStrictWords` |
-| Standard real intervals and their separation | [Syntax.lean](STL/Intervals/Syntax.lean), [Separation.lean](STL/Intervals/Separation.lean) | `Interval`, `Formula.untilInterval`, `StandardIntervals.UsesIntervals`, `StandardIntervals.not_defines_maximumLatency_of_pos` |
-| Separation with rational thresholds | [Separation.lean](STL/Intervals/Rational/Separation.lean) | `RationalIntervals.countermodels`, `RationalIntervals.not_defines_maximumLatency_of_pos` |
-| Transfer from rational to real thresholds | [Transfer.lean](Common/LinearArithmetic/Transfer.lean), [Separation.lean](STL/Intervals/Real/Separation.lean) | `Common.LinearArithmetic.forall_rat_implies_forall_real`, `RealIntervals.Expr.real_countermodels` |
-| Separation with real thresholds | [Separation.lean](STL/Intervals/Real/Separation.lean) | `RealIntervals.not_defines_maximumLatency_of_pos`, `RealIntervals.not_defines_maximumLatency_on_fixed_window_of_pos` |
-| Definability with arbitrary delay sets | [Definability.lean](STL/ArbitraryDelays/Definability.lean) | `latencyFormulaFor_correct`, `exists_STL_defines_maximumLatency_all_conventions` |
-
-Every single interval with nonnegative endpoints is a finite Boolean combination of thresholds, so the separation for `RealIntervals.UsesIntervals` implies the one for `StandardIntervals.UsesIntervals`.
+As remarked in the paper, a formula defining maximum latency exists on these words when the delay set of an until may be any set of reals. This is `latencyFormulaFor_correct` and `exists_STL_defines_maximumLatency_all_conventions` in [Definability.lean](STL/ArbitraryDelays/Definability.lean). On cumulative count traces, which allow simultaneous events, the formalization also proves the separation for arbitrary delay sets and after any fixed pointwise transformation of the signal. These results are `no_STL_defines_maximumLatency_on_count_traces` and `no_pointwise_transformation_defines_maximumLatency_on_count_traces` in [CountSignals.lean](STL/CountSignals.lean).
 
 ## LHA, TA, and SWA
 
@@ -88,7 +73,7 @@ The files in `LHA/General/` prove invariant elimination using Boolean invariant 
 
 | Consequence | Lean source | Declaration |
 | --- | --- | --- |
-| Cassez–Larsen LHA | [Separation.lean](LHA/General/Separation.lean) | `General.cassezLarsen_not_expresses_maxLat` |
+| Cassez–Larsen LHA (`cor:lha-cassez-larsen`) | [Separation.lean](LHA/General/Separation.lean) | `General.cassezLarsen_not_expresses_maxLat` |
 | Timed automata | [TimedWordDomains.lean](LHA/Core/TimedWordDomains.lean) | `Core.timedAutomaton_not_defines_weakMaxLat` |
 | Standard stopwatch automata | [TimedWordDomains.lean](LHA/Core/TimedWordDomains.lean) | `Core.standardSWA_not_defines_weakMaxLat` |
 | Cassez–Larsen stopwatch automata | [TimedWordDomains.lean](LHA/Core/TimedWordDomains.lean) | `Core.cassezLarsenSWA_not_defines_weakMaxLat` |

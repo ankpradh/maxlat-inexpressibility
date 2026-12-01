@@ -27,7 +27,7 @@ sources:
     relationship: formalizes
     note: >-
       Formalizes the TPTL, MTL, STL, and LHA separation theorems together with
-      their corollaries for non-strict until, propositions defined in TPTL,
+      their corollaries for non-strict until, real STL interval endpoints,
       Cassez-Larsen automata, stopwatch automata, and arbitrary initial valuations.
     author_endorsement: "participated"
   - title: "On the expressiveness of TPTL and MTL"
@@ -96,14 +96,8 @@ alignment:
       lean: "MaxLatInexpressibility.tptl_not_expresses_maxLatency"
       module: "Solution"
       status: proved
-      note: "Also tptl_not_expresses_perPacket_maxLatency."
     - source: "Corollary cor:maxlat-tptl-nonstrict-separation (non-strict until)"
       lean: "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency"
-      module: "Solution"
-      status: proved
-      note: "Also tptl_nonStrict_not_expresses_perPacket_maxLatency."
-    - source: "Corollary cor:tptl-defined-encoding-separation (TPTL definitions)"
-      lean: "MaxLatInexpressibility.tptl_not_expresses_maxLatency_under_tptl_definitions"
       module: "Solution"
       status: proved
     - source: "Corollary cor:maxlat-mtl-separation (MTL)"
@@ -115,13 +109,20 @@ alignment:
       lean: "MaxLatInexpressibility.stl_not_expresses_maxLatency"
       module: "Solution"
       status: proved
-      note: "Also the pointwise-transformation, finite-word, and strict-word interval variants."
+    - source: "Corollary cor:maxlat-stl-real-endpoints (real endpoints)"
+      lean: "MaxLatInexpressibility.stl_real_endpoints_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
     - source: "Theorem thm:maxlat-strict-swa-lha-separation (LHA)"
       lean: "MaxLatInexpressibility.lha_not_expresses_maxLatency"
       module: "Solution"
       status: proved
       note: >-
-        Also cassezLarsen_not_expresses_maxLatency, stopwatch_not_expresses_maxLatency,
-        and lha_not_expresses_maxLatency_from_initial_valuation.
+        Also stopwatch_not_expresses_maxLatency for SWA_tau and
+        lha_not_expresses_maxLatency_from_initial_valuation.
+    - source: "Corollary cor:lha-cassez-larsen (Cassez-Larsen LHA)"
+      lean: "MaxLatInexpressibility.cassezLarsen_not_expresses_maxLatency"
+      module: "Solution"
+      status: proved
 
 acknowledgements: "This work was supported by the National Science Foundation under Grant No. 2422130."

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Fin
 public import Mathlib.Data.Finset.Filter
@@ -139,11 +138,6 @@ namespace TPTL
 
 variable {AP BP Clock : Type*} [DecidableEq Clock]
 
-/-- The signal of propositions `p` defined by TPTL formulas `θ p`, each
-evaluated with its clocks frozen at zero. -/
-def definedSignal (θ : BP → TPTL AP Clock) (w : Trace AP) : Trace BP :=
-  fun t => {p | Sat w t (fun _ => 0) (θ p)}
-
 /-- Satisfaction with non-strict until, where the witness may be the current
 time and the left operand is required on `[t, u)`. -/
 def NonStrictSat (w : Trace AP) (t : Time) (v : Valuation Clock) :
@@ -159,59 +153,7 @@ def NonStrictSat (w : Trace AP) (t : Time) (v : Valuation Clock) :
 def NonStrictHolds (w : Trace AP) (φ : TPTL AP Clock) : Prop :=
   NonStrictSat w 0 (fun _ => 0) φ
 
-def nonStrictDefinedSignal (θ : BP → TPTL AP Clock) (w : Trace AP) : Trace BP :=
-  fun t => {p | NonStrictSat w t (fun _ => 0) (θ p)}
-
 end TPTL
-
-/-- A timed state sequence, given by nonempty convex intervals that cover the
-nonnegative reals in temporal order, each carrying a set of propositions.
-Singleton intervals are allowed. -/
-structure TimedStateSequence (AP : Type*) where
-  interval : ℕ → Set Time
-  label : ℕ → Set AP
-  nonempty : ∀ n, (interval n).Nonempty
-  convex : ∀ n, (interval n).OrdConnected
-  ordered : ∀ {i j}, i < j → ∀ {t u}, t ∈ interval i → u ∈ interval j → t < u
-  covers : ∀ t, ∃ n, t ∈ interval n
-
-namespace TimedStateSequence
-
-variable {AP Clock : Type*}
-
-def signal (κ : TimedStateSequence AP) : Trace AP :=
-  fun t => {p | ∃ n, t ∈ κ.interval n ∧ p ∈ κ.label n}
-
-variable [DecidableEq Clock]
-
-/-- TPTL satisfaction read directly off the interval presentation. -/
-def Sat (κ : TimedStateSequence AP) (t : Time) (η : TPTL.Valuation Clock) :
-    TPTL AP Clock → Prop
-  | .atom p => ∃ n, t ∈ κ.interval n ∧ p ∈ κ.label n
-  | .neg φ => ¬ κ.Sat t η φ
-  | .and φ ψ => κ.Sat t η φ ∧ κ.Sat t η ψ
-  | .until φ ψ => ∃ u : Time, t < u ∧ κ.Sat u η ψ ∧
-      ∀ z : Time, t < z → z < u → κ.Sat z η φ
-  | .clock x op c => op.Holds ((t : ℝ) - η x) c
-  | .reset x φ => κ.Sat t (Function.update η x (t : ℝ)) φ
-
-def Holds (κ : TimedStateSequence AP) (φ : TPTL AP Clock) : Prop :=
-  κ.Sat 0 (fun _ => 0) φ
-
-def NonStrictSat (κ : TimedStateSequence AP) (t : Time)
-    (η : TPTL.Valuation Clock) : TPTL AP Clock → Prop
-  | .atom p => ∃ n, t ∈ κ.interval n ∧ p ∈ κ.label n
-  | .neg φ => ¬ κ.NonStrictSat t η φ
-  | .and φ ψ => κ.NonStrictSat t η φ ∧ κ.NonStrictSat t η ψ
-  | .until φ ψ => ∃ u : Time, t ≤ u ∧ κ.NonStrictSat u η ψ ∧
-      ∀ z : Time, t ≤ z → z < u → κ.NonStrictSat z η φ
-  | .clock x op c => op.Holds ((t : ℝ) - η x) c
-  | .reset x φ => κ.NonStrictSat t (Function.update η x (t : ℝ)) φ
-
-def NonStrictHolds (κ : TimedStateSequence AP) (φ : TPTL AP Clock) : Prop :=
-  κ.NonStrictSat 0 (fun _ => 0) φ
-
-end TimedStateSequence
 
 namespace TwoBlockTime
 namespace Phase
@@ -310,13 +252,6 @@ structure Trace where
 def arrivals (w : Trace) : Time → ℕ := w.count .arrival
 def departures (w : Trace) : Time → ℕ := w.count .departure
 
-/-- A count is locally constant immediately to the right of each time. -/
-def RightStable (c : Time → ℕ) : Prop :=
-  ∀ t, ∃ ε, 0 < ε ∧ ∀ u, t ≤ u → u < t + ε → c u = c t
-
-/-- A monotone, right-continuous count. -/
-def IsClock (c : Time → ℕ) : Prop := Monotone c ∧ RightStable c
-
 /-- The departure count reaches `n` by `deadline`. -/
 def ReachesBy (d : Time → ℕ) (n : ℕ) (deadline : Time) : Prop :=
   ∃ u, 0 ≤ u ∧ u ≤ deadline ∧ n ≤ d u
@@ -399,28 +334,6 @@ def Valid (w : Word) : Prop :=
 def MaximumLatency (Δ : ℝ) (w : Word) : Prop :=
   ∀ t, 0 ≤ t → count w .arrival t ≤ count w .departure (t + Δ)
 
-def EveryArrivalDeparts (w : Word) : Prop :=
-  ∀ t, 0 ≤ t → ∃ u, t ≤ u ∧ count w .arrival t ≤ count w .departure u
-
-/-- Cumulative counts that are monotone, right-continuous, zero before time
-zero, and with departures never exceeding arrivals. The number of events is
-not bounded. -/
-structure CountTrace where
-  count : Event → ℝ → ℕ
-  clocks : ∀ e, IsClock (count e)
-  beforeZero : ∀ e t, t < 0 → count e t = 0
-  queueValid : ∀ t, 0 ≤ t → count .departure t ≤ count .arrival t
-
-def CountTrace.signal (w : CountTrace) (t : ℝ) : ℝ × ℝ :=
-  ((w.count .arrival t : ℝ), (w.count .departure t : ℝ))
-
-def CountTrace.maximumLatency (w : CountTrace) (Δ : ℝ) : Prop :=
-  ∀ t, 0 ≤ t → w.count .arrival t ≤ w.count .departure (t + Δ)
-
-def ExpressesOnCountTraces (convention : UntilConvention) (Δ : ℝ) (φ : Formula) : Prop :=
-  ∀ w : CountTrace,
-    sat convention w.signal φ 0 ↔ w.maximumLatency Δ
-
 /-- Every pair of successive event positions has strictly increasing time.
 This excludes ties between arrivals and departures as well as within either event type. -/
 def StrictTimed (w : Word) : Prop :=
@@ -457,6 +370,19 @@ def UsesIntervals (φ : STL.Formula) : Prop :=
   ∀ I ∈ STL.TemporalEF.delays φ, RealSet I
 
 end RealIntervals
+
+namespace RationalIntervals
+
+inductive RationalSet : Set ℝ → Prop
+  | lt (q : ℚ) (hq : 0 ≤ q) : RationalSet (Set.Iio (q : ℝ))
+  | eq (q : ℚ) (hq : 0 ≤ q) : RationalSet {(q : ℝ)}
+  | compl {I} : RationalSet I → RationalSet Iᶜ
+  | inter {I J} : RationalSet I → RationalSet J → RationalSet (I ∩ J)
+
+def UsesIntervals (φ : Formula) : Prop :=
+  ∀ I ∈ STL.TemporalEF.delays φ, RationalSet I
+
+end RationalIntervals
 
 end
 end STL
@@ -817,65 +743,6 @@ theorem tptl_nonStrict_not_expresses_maxLatency {Clock : Type*} [DecidableEq Clo
           Q.departureCount ⟨(t : ℝ) + δ, add_nonneg t.property hδ.le⟩ := by
   sorry
 
-/-- The TPTL separation with maximum latency stated per packet. -/
-theorem tptl_not_expresses_perPacket_maxLatency {Clock : Type*} [DecidableEq Clock]
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL TwoBlockTime.Phase.QueueAtom Clock,
-      ∀ Q : Queue, TPTL.Holds Q.signal φ ↔ Q.MaxLatency δ := by
-  sorry
-
-theorem tptl_nonStrict_not_expresses_perPacket_maxLatency {Clock : Type*}
-    [DecidableEq Clock] {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL TwoBlockTime.Phase.QueueAtom Clock,
-      ∀ Q : Queue, TPTL.NonStrictHolds Q.signal φ ↔ Q.MaxLatency δ := by
-  sorry
-
-/-- The separation persists when the propositions of the formula are
-themselves defined by TPTL formulas over arrivals and departures. -/
-theorem tptl_not_expresses_maxLatency_under_tptl_definitions
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      TPTL.Holds (TPTL.definedSignal θ Q.signal) φ ↔ Q.MaxLatency δ := by
-  sorry
-
-theorem tptl_nonStrict_not_expresses_maxLatency_under_tptl_definitions
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      TPTL.NonStrictHolds (TPTL.nonStrictDefinedSignal θ Q.signal) φ ↔
-        Q.MaxLatency δ := by
-  sorry
-
-/-- The separation persists when the propositions of the formula are
-themselves defined by TPTL formulas over arrivals and departures, and the
-trace is presented by any timed state sequence with that signal. -/
-theorem tptl_not_expresses_maxLatency_under_interval_encoding
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    (E : Queue → TimedStateSequence AP)
-    (hE : ∀ Q, (E Q).signal = TPTL.definedSignal θ Q.signal)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      (E Q).Holds φ ↔ Q.MaxLatency δ := by
-  sorry
-
-theorem tptl_nonStrict_not_expresses_maxLatency_under_interval_encoding
-    {AP Clock DefinitionClock : Type*}
-    [DecidableEq Clock] [DecidableEq DefinitionClock]
-    (θ : AP → TPTL TwoBlockTime.Phase.QueueAtom DefinitionClock)
-    (E : Queue → TimedStateSequence AP)
-    (hE : ∀ Q, (E Q).signal = TPTL.nonStrictDefinedSignal θ Q.signal)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ¬ ∃ φ : TPTL AP Clock, ∀ Q : Queue,
-      (E Q).NonStrictHolds φ ↔ Q.MaxLatency δ := by
-  sorry
-
 /-- No continuous-time MTL formula with rational interval endpoints defines
 maximum latency on valid queue traces. -/
 theorem mtl_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
@@ -892,41 +759,15 @@ theorem mtl_nonStrict_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
 defines maximum latency, under any of the three until conventions. -/
 theorem stl_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, STL.ExpressesOnCountTraces convention Δ φ := by
-  sorry
-
-/-- The STL separation after any fixed pointwise transformation of the
-count signal. -/
-theorem stl_not_expresses_maxLatency_after_pointwise_transformation
-    (g : (ℝ × ℝ) → ℝ × ℝ) (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, ∀ w : STL.CountTrace,
-      STL.sat convention (fun t => g (w.signal t)) φ 0 ↔ w.maximumLatency Δ := by
-  sorry
-
-/-- The STL separation on finite valid event lists in which every arrival
-eventually departs. -/
-theorem stl_not_expresses_maxLatency_on_finite_words
-    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ, ∀ w : STL.Word, STL.Valid w → STL.EveryArrivalDeparts w →
-      (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) := by
-  sorry
-
-/-- Real interval constraints do not define maximum latency on finite valid
-words with strictly increasing timestamps. -/
-theorem stl_intervals_not_expresses_maxLatency_on_strict_words
-    (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
-    ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
+    ¬ ∃ φ : STL.Formula, STL.RationalIntervals.UsesIntervals φ ∧
       STL.ExpressesOnStrictWords convention Δ φ := by
   sorry
 
-/-- The interval separation persists when all events occur before `3 * Δ`
-and every arrival eventually departs. -/
-theorem stl_intervals_not_expresses_maxLatency_on_bounded_strict_words
+/-- The STL separation with real thresholds. -/
+theorem stl_real_endpoints_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
     ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
-      ∀ w : STL.Word, STL.StrictValid w → STL.EveryArrivalDeparts w →
-        (∀ e ∈ w, e.1 < 3 * Δ) →
-        (STL.sat convention (STL.signal w) φ 0 ↔ STL.MaximumLatency Δ w) := by
+      STL.ExpressesOnStrictWords convention Δ φ := by
   sorry
 
 open LHA.Core LHA.General Common.Labels
