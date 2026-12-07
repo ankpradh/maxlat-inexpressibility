@@ -49,6 +49,7 @@ theorem mtl_nonStrict_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
   Temporal.MTL.not_defines_maximumLatency_nonStrict_of_pos hδ
 
 /-- No Boolean STL formula over the cumulative arrival and departure counts
+whose delay sets are finite Boolean combinations of rational thresholds
 defines maximum latency, under any of the three until conventions. -/
 theorem stl_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
@@ -56,7 +57,7 @@ theorem stl_not_expresses_maxLatency
       STL.ExpressesOnStrictWords convention Δ φ :=
   STL.RationalIntervals.not_defines_maximumLatency_of_pos convention hΔ
 
-/-- The STL separation with real thresholds. -/
+/-- The same separation for finite Boolean combinations of real thresholds. -/
 theorem stl_real_endpoints_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
     ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧

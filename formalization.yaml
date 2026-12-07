@@ -53,6 +53,12 @@ status:
   scope: >-
     All separation results are formalized for every positive real
     latency bound, with no sorry and only the standard axioms.
+    The STL theorems restrict delay sets to finite Boolean combinations of
+    rational (resp. real) thresholds, which include all standard STL intervals.
+    An LHA run need not satisfy the initial location invariant at its start.
+    Requiring it either leaves the accepted words unchanged or makes the
+    language empty, which excludes the empty word that satisfies maximum
+    latency, so the separation still holds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -85,9 +91,9 @@ review:
   status: "author-verified"
   reviewers: []
   notes: >-
-    The statements in Challenge.lean were checked against the paper. Every
-    definition they use is a verbatim copy of the formalization's definition
-    under the same name, and Comparator checks that the copies agree.
+    The authors checked the statements in Challenge.lean, and the
+    definitions they restate, against the paper and the formalization.
+    Comparator checks the ten selected theorems and their axioms only.
 
 alignment:
   namespace: "MaxLatInexpressibility"

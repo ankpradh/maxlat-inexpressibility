@@ -657,7 +657,8 @@ inductive CLObservedRuns [Fintype Var]
       CLObservedRuns A c₁ t w c₂ t' →
       CLObservedRuns A c t (⟨t, a⟩ :: w) c₂ t'
 
-/-- Acceptance from the initial location with every variable at zero. -/
+/-- Acceptance from the initial location with every variable at zero.
+The initial location invariant is not required at the start of the run. -/
 def CLAcceptsObserved [Fintype Var]
     (A : LinearHybridAutomaton Loc Var Label EdgeId)
     (w : AbsoluteTimedWord Label) : Prop :=
@@ -692,7 +693,7 @@ open LHA.Core Common.Labels
 
 noncomputable section
 
-/-- Acceptance from the initial location with initial valuation `v0`. -/
+/-- Acceptance from the initial location with initial valuation `v0`, which need not satisfy the initial location invariant. -/
 def CLAcceptsFrom [Fintype Var]
     (A : LinearHybridAutomaton Loc Var Label EdgeId) (v0 : LHValuation Var)
     (w : AbsoluteTimedWord Label) : Prop :=
@@ -756,6 +757,7 @@ theorem mtl_nonStrict_not_expresses_maxLatency {δ : ℝ} (hδ : 0 < δ) :
   sorry
 
 /-- No Boolean STL formula over the cumulative arrival and departure counts
+whose delay sets are finite Boolean combinations of rational thresholds
 defines maximum latency, under any of the three until conventions. -/
 theorem stl_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
@@ -763,7 +765,7 @@ theorem stl_not_expresses_maxLatency
       STL.ExpressesOnStrictWords convention Δ φ := by
   sorry
 
-/-- The STL separation with real thresholds. -/
+/-- The same separation for finite Boolean combinations of real thresholds. -/
 theorem stl_real_endpoints_not_expresses_maxLatency
     (convention : STL.UntilConvention) (Δ : ℝ) (hΔ : 0 < Δ) :
     ¬ ∃ φ : STL.Formula, STL.RealIntervals.UsesIntervals φ ∧
