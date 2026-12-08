@@ -22,8 +22,8 @@ classification:
 sources:
   - title: "On the Inexpressibility of Maximum Latency in TPTL and LHA"
     authors: ["Ankit Pradhan", "Kenneth L. McMillan"]
+    id: "arXiv:2612.08143"
     type: paper
-    # [TODO]: add `id` and `location` (arXiv or DOI) once the paper is public.
     relationship: formalizes
     note: >-
       Formalizes the TPTL, MTL, STL, and LHA separation theorems together with
@@ -34,7 +34,6 @@ sources:
     authors: ["Patricia Bouyer", "Fabrice Chevalier", "Nicolas Markey"]
     id: "doi:10.1016/j.ic.2009.10.004"
     type: paper
-    location: "https://doi.org/10.1016/j.ic.2009.10.004"
     relationship: background
     note: >-
       Source of the continuous-time semantics of TPTL and MTL over timed state
@@ -43,7 +42,6 @@ sources:
     authors: ["Franck Cassez", "Kim Guldstrand Larsen"]
     id: "doi:10.1007/3-540-44618-4_12"
     type: paper
-    location: "https://doi.org/10.1007/3-540-44618-4_12"
     relationship: background
     note: >-
       Source of the linear hybrid automaton and stopwatch automaton models,

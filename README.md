@@ -1,6 +1,6 @@
 # Lean proofs of maximum-latency inexpressibility
 
-This artifact accompanies the paper: **On the Inexpressibility of Maximum Latency in TPTL and LHA** and formalizes the three inexpressibility results with corresponding consequences for Metric Temporal Logic (MTL), Timed Automata (TA), and Stopwatch Automata (SWA).
+This artifact accompanies the paper: **[On the Inexpressibility of Maximum Latency in TPTL and LHA](https://arxiv.org/abs/2612.08143)** and formalizes the three inexpressibility results with corresponding consequences for Metric Temporal Logic (MTL), Timed Automata (TA), and Stopwatch Automata (SWA).
 
 For a valid queue trace, let $a(t)$ and $d(t)$ be the cumulative arrival and departure counts, including events at time $t$. Maximum latency with bound $\Delta>0$ is the condition
 
